@@ -7,7 +7,7 @@ namespace SokoGus;
 public class Board
 {
     private readonly List<Entity>[,] _grid;
-
+    private readonly Dictionary<Entity, Action<(int, int)>> _entityPositionSetters;
     public int Rows { get; }
     public int Cols { get; }
 
@@ -16,6 +16,7 @@ public class Board
         Rows = height;
         Cols = width;
         _grid = new List<Entity>[height, width];
+        _entityPositionSetters = new Dictionary<Entity, Action<(int, int)>>();
 
         for (int i = 0; i < height; i++)
         {
@@ -29,6 +30,11 @@ public class Board
     public void PlaceEntity(int row, int col, Entity entity)
     {
         _grid[row, col].Add(entity);
+        if (!_entityPositionSetters.ContainsKey(entity))
+        {
+            _entityPositionSetters[entity] = entity.RegisterBoard(this);
+        }
+        _entityPositionSetters[entity]((row, col));
     }
 
     public void MoveEntity(Entity entity, int newRow, int newCol)
@@ -44,6 +50,10 @@ public class Board
         if (_grid[row, col].Remove(entity))
         {
             _grid[newRow, newCol].Add(entity);
+            if (_entityPositionSetters.ContainsKey(entity))
+            {
+                _entityPositionSetters[entity]((newRow, newCol));
+            }
         }
     }
 
