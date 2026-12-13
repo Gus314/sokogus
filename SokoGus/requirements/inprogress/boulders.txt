@@ -1,0 +1,28 @@
+Title:
+Add Pushable Boulders
+
+Context:
+The ability to push boulders should make for a much more interesting game.
+
+In Scope:
+1. Create a boulder entity, represented by 'o'.
+2. If the player attempts to move into a boulder and there is nothing
+in the way, it should be moved in the same direction the player just moved.
+3. If the player attempts to move into a boulder and there is something in the
+way, the player should not be able to move.
+4. Initialise the game with a board containing 4 boulders, none against edges.
+
+Out of Scope:
+N/A
+
+Dependencies:
+undo
+
+Acceptance Criteria:
+1. The game initialises with a board containing 4 boulders, none against
+edges.
+2. The boulders are represented by 'o'.
+3. If the player attempts to move into a boulder and there is nothing
+in the way, it should be moved in the same direction the player just moved.
+4. If the player attempts to move into a boulder and there is something in the
+way, the player should not be able to move.

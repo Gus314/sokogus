@@ -1,0 +1,22 @@
+Title:
+The player may undo actions.
+
+Context:
+It may be easy to render puzzles uncompletable. An undo function should therefore
+be provided, with a suitable buffer size.
+
+In Scope:
+1. Store the most recent 256 player board states.
+2. If the player presses the 'z' key, return to the most recently stored board state.
+3. If the player attempts to undo before the first action, nothing will occur.
+
+Out of Scope:
+N/A
+
+Dependencies:
+movingplayer
+
+Acceptance Criteria:
+1. If the player presses z then the most recent action will be undone.
+2  The undo action can be repeated up until the most recent 256 actions.
+3. Attempting to undo to a point before the first action will have no effect.
