@@ -28,6 +28,12 @@ public static class LevelBuilder
         // Place a wall in the centre
         board.PlaceEntity(ROWS / 2, COLS / 2, new Wall());  
 
+        // Place some boulders for the player to push
+        board.PlaceEntity(ROWS / 2 - 1, COLS / 2, new Boulder());
+        board.PlaceEntity(ROWS / 2 + 1, COLS / 2, new Boulder());
+        board.PlaceEntity(ROWS / 2, COLS / 2 - 1, new Boulder());
+        board.PlaceEntity(ROWS / 2, COLS / 2 + 1, new Boulder());
+
         return board;
     }
 }
