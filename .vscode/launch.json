@@ -1,0 +1,36 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C#: Launch Startup Project",
+            "type": "dotnet",
+            "request": "launch",
+            "__csdevkitLaunchStartupProject": true
+        },
+        {
+            "name": "C#: TestSokoGus",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "C:\\Users\\rince\\Documents\\Code\\sokogus\\TestSokoGus\\TestSokoGus.csproj",
+            "launchProfileName": "TestSokoGus",
+            "launchConfigurationId": "TestSokoGus"
+        },
+        {
+            "name": "C#: SokoGus",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "C:\\Users\\rince\\Documents\\Code\\sokogus\\SokoGus\\SokoGus.csproj",
+            "launchProfileName": "SokoGus",
+            "launchConfigurationId": "SokoGus"
+        },
+        {
+            "name": "C#: Debug Active File",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${file}"
+        }
+    ]
+}
