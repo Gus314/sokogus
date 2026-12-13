@@ -11,8 +11,8 @@ public static class LevelBuilder
         const int ROWS = 24;
         const int COLS = 32;
         var board = new Board(ROWS, COLS);
-        var row = 12;
-        var col = 16;
+        var row = 10;
+        var col = 14;
         board.PlaceEntity(row, col, Player.Instance);
         // Place walls around the edges
         for (int i = 0; i < ROWS; i++)

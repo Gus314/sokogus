@@ -6,7 +6,7 @@ It may be easy to render puzzles uncompletable. An undo function should therefor
 be provided, with a suitable buffer size.
 
 In Scope:
-1. Store the most recent 256 player board states.
+1. Store the most recent 256 player board state changes.
 2. If the player presses the 'z' key, return to the most recently stored board state.
 3. If the player attempts to undo before the first action, nothing will occur.
 

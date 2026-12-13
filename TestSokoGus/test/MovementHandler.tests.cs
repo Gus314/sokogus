@@ -5,6 +5,38 @@ using Xunit;
 
 public class MovementHandlerTests
 {
+    #region undo tests
+
+    [Fact]
+    public void Undo_ShouldRevertLastMove()
+    {
+        var board = new Board(5, 5);
+        var player = Player.Instance;
+        board.PlaceEntity(2, 2, player);
+        board.MoveEntity(player, 3, 2);
+
+        // At least two moves required to ensure most recent
+        board.MoveEntity(player, 4, 2);
+
+        MovementHandler.HandleMovement(board, ConsoleKey.Z); // Undo the last move
+        var (row, col) = Player.Instance.Position;
+        Assert.Equal(3, row);
+        Assert.Equal(2, col);
+    }
+
+    [Fact]
+    public void Undo_ShouldNotRevertWhenNoMoves()
+    {
+        var board = new Board(5, 5);
+        var player = Player.Instance;
+        board.PlaceEntity(2, 2, player);
+        board.Undo();
+        var (row, col) = Player.Instance.Position;
+        Assert.Equal(2, row);
+        Assert.Equal(2, col);
+    }
+    #endregion
+
     #region wall movement tests
     [Fact]
     public void PlayerCannotMoveThroughWalls()
@@ -16,7 +48,7 @@ public class MovementHandlerTests
         board.PlaceEntity(3, 2, wall);
 
         MovementHandler.HandleMovement(board, ConsoleKey.DownArrow);
-        var (row, col) = MovementHandler.GetPlayerPosition(board);
+        var (row, col) = Player.Instance.Position;
         Assert.Equal(2, row);
         Assert.Equal(2, col);
     }
@@ -30,22 +62,22 @@ public class MovementHandlerTests
         var player = Player.Instance;
         board.PlaceEntity(2, 2, player);
 
-        var (row, col) = MovementHandler.GetPlayerPosition(board);
+        var (row, col) = Player.Instance.Position;
         Assert.Equal(2, row);
         Assert.Equal(2, col);
 
         MovementHandler.HandleMovement(board, ConsoleKey.DownArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(3, row);
         Assert.Equal(2, col);
 
         MovementHandler.HandleMovement(board, ConsoleKey.LeftArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(3, row);
         Assert.Equal(1, col);
 
         MovementHandler.HandleMovement(board, ConsoleKey.RightArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(3, row);
         Assert.Equal(2, col);
     }
@@ -60,12 +92,12 @@ public class MovementHandlerTests
         int col = 0;
 
         MovementHandler.HandleMovement(board, ConsoleKey.UpArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(0, row);
         Assert.Equal(0, col);
 
         MovementHandler.HandleMovement(board, ConsoleKey.LeftArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(0, row);
         Assert.Equal(0, col);
 
@@ -74,12 +106,12 @@ public class MovementHandlerTests
         board.PlaceEntity(row, col, player);
 
         MovementHandler.HandleMovement(board, ConsoleKey.DownArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(4, row);
         Assert.Equal(4, col);
 
         MovementHandler.HandleMovement(board, ConsoleKey.RightArrow);
-        (row, col) = MovementHandler.GetPlayerPosition(board);
+        (row, col) = Player.Instance.Position;
         Assert.Equal(4, row);
         Assert.Equal(4, col);
     }

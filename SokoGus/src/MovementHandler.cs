@@ -3,25 +3,21 @@ using SokoGus.Entities;
 
 public class MovementHandler
 {
-    public static (int, int) GetPlayerPosition(Board board)
+    public static (int, int) GetPlayerPosition()
     {
-        for (int r = 0; r < board.Rows; r++)
-        {
-            for (int c = 0; c < board.Cols; c++)
-            {
-                if (board.GetEntitiesAt(r, c).Contains(Player.Instance))
-                {
-                    return (r, c);
-                }
-            }
-        }
-        return (0, 0);
+        return Player.Instance.Position;
     }
 
     // Handles player movement on the board based on key input
     public static void HandleMovement(Board board, ConsoleKey key)
     {
-        var (row, col) = MovementHandler.GetPlayerPosition(board);
+        if (key == ConsoleKey.Z)
+        {
+            board.Undo();
+            return;
+        }
+
+        var (row, col) = Player.Instance.Position;
 
         bool IsWall(int r, int c) => board.GetEntitiesAt(r, c).Count > 0 && board.GetEntitiesAt(r, c)[^1] is Wall;
         var ROWS = board.Rows;

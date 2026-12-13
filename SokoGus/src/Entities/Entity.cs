@@ -11,5 +11,12 @@ namespace SokoGus.Entities
         {
             return pos => Position = pos;
         }
+
+        internal Entity Clone()
+        {
+            var clone = (Entity)MemberwiseClone();
+            clone.Position = Position;
+            return clone;
+        }
     }
 }   

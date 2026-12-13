@@ -6,10 +6,32 @@ namespace SokoGus;
 
 public class Board
 {
+    private const int UNDO_BUFFER_SIZE = 256;
     private readonly List<Entity>[,] _grid;
     private readonly Dictionary<Entity, Action<(int, int)>> _entityPositionSetters;
     public int Rows { get; }
     public int Cols { get; }
+    private readonly DropoutStack<(Entity, Entity)> _undoStack = new DropoutStack<(Entity, Entity)>(UNDO_BUFFER_SIZE);
+
+    private void RecordMove(Entity entity, Entity previousState)
+    {
+        _undoStack.Push((entity, previousState));
+    }
+
+    public void Undo()
+    {
+        // Note: This may get messy once we include more complex interactions.
+        if (_undoStack.Count == 0) return;
+        var (entity, previousState) = _undoStack.Pop();
+        var (row, col) = GetEntityPosition(entity);
+        RemoveEntity(row, col, entity);
+        PlaceEntity(previousState.Position.Item1, previousState.Position.Item2, entity);
+        if (_entityPositionSetters.ContainsKey(entity))
+        {
+            _entityPositionSetters[entity](previousState.Position);
+        }
+        // Do not record the move again to avoid infinite loop.
+    }
 
     public Board(int height, int width)
     {
@@ -37,6 +59,11 @@ public class Board
         _entityPositionSetters[entity]((row, col));
     }
 
+    private void RemoveEntity(int row, int col, Entity entity)
+    {
+        _grid[row, col].Remove(entity);
+    }
+
     public void MoveEntity(Entity entity, int newRow, int newCol)
     {
         var (row, col) = GetEntityPosition(entity);
@@ -49,11 +76,13 @@ public class Board
 
         if (_grid[row, col].Remove(entity))
         {
+            var previousState = entity.Clone();
             _grid[newRow, newCol].Add(entity);
             if (_entityPositionSetters.ContainsKey(entity))
             {
                 _entityPositionSetters[entity]((newRow, newCol));
             }
+            RecordMove(entity, previousState);
         }
     }
 
