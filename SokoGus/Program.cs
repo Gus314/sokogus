@@ -1,19 +1,19 @@
 ﻿using SokoGus.Entities;
 using SokoGus;
+using SokoGus.Levels;
 
-const int ROWS = 24;
-const int COLS = 32;
-var board = new Board(ROWS, COLS);
-var row = 12;
-var col = 16;
-board.PlaceEntity(row, col, Player.Instance);
 
-while(true){
+// Get the board from a level builder
+var board = LevelBuilder.BuildLevel(24, 32);
+
+while (true){
+  while(Console.KeyAvailable) 
+    Console.ReadKey(false);
+
   Thread.Sleep(100);
-  Console.Clear();
-  board.Display();
+    
   Console.SetCursorPosition(0, 0);
-  
-  MovementHandler.HandleMovement(board, ref row, ref col, Console.ReadKey(true).Key);
+  MovementHandler.HandleMovement(board, Console.ReadKey(true).Key);
+  board.Display();
 }
 
