@@ -5,6 +5,21 @@ using Xunit;
 
 public class UndoTests
 {
+    // Undo should unfill goals when a move that filled them is undone
+    [Fact]
+    public void Undo_ShouldUnfillGoals()
+    {
+        var board = new Board(24, 32);
+        var goal = new Goal();
+        board.PlaceEntity(new Coordinate(10, 10), goal);
+        var boulder = new Boulder();
+        board.PlaceEntity(new Coordinate(9, 10), boulder);
+        board.TryMoveEntity(boulder, new Coordinate(10, 10));
+        Assert.True(goal.IsFilled);
+        board.Undo();
+        Assert.False(goal.IsFilled);
+    }
+
     [Fact]
     public void Undo_ShouldRevertTeleportation()
     {

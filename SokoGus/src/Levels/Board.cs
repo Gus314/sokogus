@@ -52,6 +52,24 @@ public class Board
         }
     }
 
+    public bool AreAllGoalsFilled()
+    {
+        for (int r = 0; r < Rows; r++)
+        {
+            for (int c = 0; c < Cols; c++)
+            {
+                foreach (var entity in _grid[r, c])
+                {
+                    if (entity is Goal goal && !goal.IsFilled)
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     public void PlaceEntity(Coordinate coordinate, Entity entity)
     {
         var row = coordinate.Row;
@@ -200,6 +218,13 @@ public class Board
 
     public IReadOnlyList<Entity> GetEntitiesAt(int row, int col)
     {
+        return _grid[row, col];
+    }
+
+    public IReadOnlyList<Entity> GetEntitiesAt(Coordinate coordinate)
+    {
+        var row = coordinate.Row;
+        var col = coordinate.Column;
         return _grid[row, col];
     }
 

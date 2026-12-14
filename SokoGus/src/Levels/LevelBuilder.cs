@@ -44,6 +44,10 @@ public static class LevelBuilder
         var teleporter = new Teleporter(destination);
         board.PlaceEntity(new Coordinate(ROWS / 2 - 3, COLS / 2), teleporter);
         board.PlaceEntity(new Coordinate(ROWS / 2 + 3, COLS / 2), destination);
+
+        // Place two goals
+        board.PlaceEntity(new Coordinate(10, 10), new Goal());
+        board.PlaceEntity(new Coordinate(14, 14), new Goal());
         return board;
     }
 }
