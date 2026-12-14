@@ -14,7 +14,7 @@ public static class LevelBuilder
         var board = new Board(ROWS, COLS);
         var row = 10;
         var col = 14;
-        board.PlaceEntity(new Coordinate(row, col), Player.Instance);
+        board.PlaceEntity(new Coordinate(row, col), board.player);
         // Place walls around the edges
         for (int i = 0; i < ROWS; i++)
         {
@@ -48,6 +48,13 @@ public static class LevelBuilder
         // Place two goals
         board.PlaceEntity(new Coordinate(10, 10), new Goal());
         board.PlaceEntity(new Coordinate(14, 14), new Goal());
+
+        // Place some conveyors for the player to interact with
+        board.PlaceEntity(new Coordinate(ROWS / 2 - 1, COLS / 2 - 1), new Conveyor(Direction.Up));
+        board.PlaceEntity(new Coordinate(ROWS / 2 - 1, COLS / 2 + 1), new Conveyor(Direction.Down));
+        board.PlaceEntity(new Coordinate(ROWS / 2 + 1, COLS / 2 - 1), new Conveyor(Direction.Left));
+        board.PlaceEntity(new Coordinate(ROWS / 2 + 1, COLS / 2 + 1), new Conveyor(Direction.Right));
+
         return board;
     }
 }

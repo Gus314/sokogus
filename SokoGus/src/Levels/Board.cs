@@ -16,6 +16,9 @@ public class Board
     public int Cols { get; }
     private readonly UndoStack _undoStack = new UndoStack(UNDO_BUFFER_SIZE);
 
+    public Player player { get; private set; }
+    private int actionDepth = 0; // Tracks the depth of nested actions for undo purposes.
+
     public void Undo()
     {
         // Note: This may get messy once we include more complex interactions.
@@ -32,13 +35,15 @@ public class Board
             PlaceEntity(entity.Position, entity);
             if (entity is Player)
             {
-                Player.Instance = (Player)entity;
+                player = (Player)entity;
             }
         }
     }
 
     public Board(int height, int width)
     {
+        player = new Player();
+
         Rows = height;
         Cols = width;
         _grid = new List<Entity>[height, width];
@@ -107,6 +112,13 @@ public class Board
             var initialCount = contactables.Count;
             for (var i = 0; i < contactables.Count; i++)
             {
+                // Skip entities that are no longer at the current coordinate or are the same as the entity being moved.
+                if (!contactables.Contains(entity))
+                    return;
+
+                if (ReferenceEquals(contactables[i], entity))
+                    continue;
+
                 if (contactables.Count > i)
                 {
                     contactables[i].OnContact(entity);
@@ -118,10 +130,14 @@ public class Board
 
     public bool TryMoveEntity(Entity entity, Coordinate newPosition)
     {
+        actionDepth++;
         var oldBoard = DeepClone();
 
-        if (!CanMoveEntity(entity, newPosition.Row, newPosition.Column)) return false;
-
+        if (!CanMoveEntity(entity, newPosition.Row, newPosition.Column))
+        {
+            actionDepth--;
+            return false;
+        }
         var currentPosition = GetEntityPosition(entity);
 
         // If the target cell has a pushable entity, attempt to push it.
@@ -143,7 +159,11 @@ public class Board
         PlaceEntity(newPosition, entity);
         UpdateContactables(new Coordinate(newPosition.Row, newPosition.Column), entity);
 
-        _undoStack.PushDiff(oldBoard, this.DeepClone());
+        actionDepth--;
+        if (actionDepth == 0)
+        {
+            _undoStack.PushDiff(oldBoard, this.DeepClone());
+        }
         return true;
     }
 

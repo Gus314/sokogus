@@ -12,10 +12,10 @@ public class FireTests
         var board = new Board(24, 32);
         var boulder = new Boulder();
         var fire = new Fire();
-        board.PlaceEntity(new Coordinate(12, 15), Player.Instance);
+        board.PlaceEntity(new Coordinate(12, 15), board.player);
         board.PlaceEntity(new Coordinate(12, 16), boulder);
         board.PlaceEntity(new Coordinate(12, 17), fire);
-        board.TryMoveEntity(Player.Instance, new Coordinate(12, 16));
+        board.TryMoveEntity(board.player, new Coordinate(12, 16));
         Assert.DoesNotContain(boulder, board.GetEntitiesAt(12, 16));
         Assert.DoesNotContain(boulder, board.GetEntitiesAt(12, 17));
         Assert.Contains(fire, board.GetEntitiesAt(12, 17));
@@ -26,10 +26,10 @@ public class FireTests
         var board = new Board(24, 32);
         var boulder = new Boulder();
         var fire = new Fire();
-        board.PlaceEntity(new Coordinate(12, 15), Player.Instance);
+        board.PlaceEntity(new Coordinate(12, 15), board.player);
         board.PlaceEntity(new Coordinate(12, 16), boulder);
         board.PlaceEntity(new Coordinate(12, 17), fire);
-        board.TryMoveEntity(Player.Instance, new Coordinate(12, 16));
+        board.TryMoveEntity(board.player, new Coordinate(12, 16));
         Assert.DoesNotContain(boulder, board.GetEntitiesAt(12, 17));
         Assert.Contains(fire, board.GetEntitiesAt(12, 17));
         board.Undo();

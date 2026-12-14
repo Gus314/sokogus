@@ -10,7 +10,7 @@ public class TeleporterTests
     public void Teleporter_ShouldTeleportPlayer()
     {
         var board = new Board(24, 32);
-        var player = Player.Instance;
+        var player = board.player;
         var destination = new Destination();
         var teleporter = new Teleporter(destination);
         board.PlaceEntity(new Coordinate(12, 16), player);
@@ -24,20 +24,21 @@ public class TeleporterTests
     public void Teleporter_ShouldNotTeleportPlayerIfNotSteppedOn()
     {
         var board = new Board(24, 32);
-        var player = Player.Instance;
+        var player = board.player;
         var destination = new Destination();
         var teleporter = new Teleporter(destination);
         board.PlaceEntity(new Coordinate(12, 16), player);
+        var startingPosition = player.Position;
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
         board.PlaceEntity(new Coordinate(20, 20), destination);
-        Assert.Equal(new Coordinate(12, 16), player.Position);
+        Assert.Equal(startingPosition, player.Position);
     }
 
     [Fact]
     public void Teleporter_ShouldNotTeleportPlayerBackAndForth()
     {
         var board = new Board(24, 32);
-        var player = Player.Instance;
+        var player = board.player;
         var destination = new Destination();
         var teleporter = new Teleporter(destination);
         board.PlaceEntity(new Coordinate(12, 16), player);
