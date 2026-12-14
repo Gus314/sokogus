@@ -1,0 +1,23 @@
+Title:
+Add a switch that alternates the state of connected entities each time it is activated.
+
+Context:
+The alternator switch provides a way to toggle the state of connected entities in a
+reversible manner.
+
+In Scope:
+1. Add an alternator switch entity that can be activated to toggle the state of connected entities.
+2. Ensure that each activation alternates the state of all connected entities simultaneously.
+3. Ensure that undo works correctly after an alternator switch is activated.
+
+Out of Scope:
+Any other changes not related to the alternator switch.
+
+Dependencies:
+N/A
+
+Acceptance Criteria:
+1. The alternator switch can be placed on the board.
+2. Activating the alternator switch alternates the state of all connected entities simultaneously.
+3. Undo works correctly after the alternator switch is activated.
+4. The alternator switch only affects connected entities and does not interfere with other entities on the board.

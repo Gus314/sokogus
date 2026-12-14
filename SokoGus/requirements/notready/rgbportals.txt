@@ -1,0 +1,26 @@
+Title:
+Add RGB portals that teleport entities from red to green, green to blue, and blue to red.
+The entity does not appear on the corresponding portal but is moved in the direction 
+it entered the portal.
+
+Context:
+RGB portals provide a way to teleport entities across the board while maintaining their movement direction.
+
+In Scope:
+1. Add RGB portal entities that teleport entities from red to green, green to blue, and
+blue to red.
+2. Ensure that entities maintain their movement direction when teleporting through a portal.
+3. Ensure that undo works correctly after an entity interacts with an RGB portal.
+
+Out of Scope:
+Any other changes not related to RGB portals.
+
+Dependencies:
+N/A
+
+Acceptance Criteria:
+1. RGB portals can be placed on the board.
+2. Entities are teleported from red to green, green to blue, and blue to red when
+stepping onto a portal.
+3. Entities maintain their movement direction when teleporting through a portal.
+4. Undo works correctly after an entity interacts with an RGB portal.

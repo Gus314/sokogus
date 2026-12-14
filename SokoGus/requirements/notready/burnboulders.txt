@@ -1,0 +1,19 @@
+Title:
+Fire may burn boulders
+
+Context:
+A new entity, fire, which destroys boulders if they touch it.
+
+In Scope:
+1. Add a new entity, fire, which destroys boulders on contact.
+2. Ensure that undo still works correctly after a boulder is destroyed by fire.
+
+Out of Scope:
+Any other changes.
+
+Dependencies:
+N/A
+
+Acceptance Criteria:
+1. Fire destroys boulders on contact.
+2. Undo works correctly after a boulder is destroyed by fire.
