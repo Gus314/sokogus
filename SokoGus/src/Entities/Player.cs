@@ -8,6 +8,7 @@ namespace SokoGus.Entities
         private static Player _instance;
         private Player() { }
 
+        // The setter is required for undos.
         public static Player Instance
         {
             get
@@ -18,6 +19,10 @@ namespace SokoGus.Entities
                 }
                 return _instance;
             }
+            set
+            {
+                _instance = value;
+            }
         }
 
         public override char Representation => '@';
@@ -25,5 +30,7 @@ namespace SokoGus.Entities
         public override bool IsPushable => false;
 
         public override bool CanEnter => false;
+
+
     }
-}   
+}

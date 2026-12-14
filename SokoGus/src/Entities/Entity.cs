@@ -1,21 +1,38 @@
 
 
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 using SokoGus.Utilities;
 
 namespace SokoGus.Entities
 {
     public abstract class Entity
     {
+        private Guid id = Guid.NewGuid();
+
+        public Entity()
+        {
+            Position = new Coordinate(0, 0);
+        }
+
+        public virtual void OnContact(Entity other)
+        { // Does nothing by default.
+        }
+
+        protected Board board;
+
+        public Collection<Entity> Connections { get; } = new Collection<Entity>();
+
         public abstract char Representation { get; }
-        public Coordinate Position { get; private set;}
+        public Coordinate Position { get; internal set; }
 
         public abstract bool IsPushable { get; }
 
         public abstract bool CanEnter { get; }
 
-        public Action<Coordinate> RegisterBoard(Board board)
+        public void RegisterBoard(Board board)
         {
-            return pos => Position = pos;
+            this.board = board;
         }
 
         internal Entity Clone()
@@ -33,5 +50,19 @@ namespace SokoGus.Entities
                 return false;
             return true;
         }
+
+        public override bool Equals(object obj)
+        {
+            if (obj is Entity other)
+            {
+                return id.Equals(other.id);
+            }
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return id.GetHashCode();
+        }
     }
-}   
+}

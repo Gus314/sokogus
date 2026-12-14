@@ -58,8 +58,7 @@ public class MovementHandlerTests
     public void PlayerCanMoveWithinBoard()
     {
         var board = new Board(5, 5);
-        var player = Player.Instance;
-        board.PlaceEntity(new Coordinate(2, 2), player);
+        board.PlaceEntity(new Coordinate(2, 2), Player.Instance);
 
         Assert.Equal(2, Player.Instance.Position.Row);
         Assert.Equal(2, Player.Instance.Position.Column);
@@ -82,7 +81,7 @@ public class MovementHandlerTests
     {
         var board = new Board(5, 5);
         var player = Player.Instance;
-        board.PlaceEntity(new Coordinate(0, 0)  , player);
+        board.PlaceEntity(new Coordinate(0, 0), player);
         int row = 0;
         int col = 0;
 
@@ -96,7 +95,7 @@ public class MovementHandlerTests
 
         row = 4;
         col = 4;
-        board.PlaceEntity(new Coordinate(row, col)  , player);
+        board.PlaceEntity(new Coordinate(row, col), player);
 
         MovementHandler.HandleMovement(board, ConsoleKey.DownArrow);
         Assert.Equal(4, Player.Instance.Position.Row);
@@ -104,7 +103,7 @@ public class MovementHandlerTests
 
         MovementHandler.HandleMovement(board, ConsoleKey.RightArrow);
         Assert.Equal(4, Player.Instance.Position.Row);
-        Assert.Equal(4, Player.Instance.Position.Column );
+        Assert.Equal(4, Player.Instance.Position.Column);
     }
     #endregion
 }

@@ -27,7 +27,7 @@ public static class LevelBuilder
             board.PlaceEntity(new Coordinate(ROWS - 1, j), new Wall());
         }
         // Place a wall in the centre
-        board.PlaceEntity(new Coordinate(ROWS / 2, COLS / 2), new Wall());  
+        board.PlaceEntity(new Coordinate(ROWS / 2, COLS / 2), new Wall());
 
         // Place some boulders for the player to push
         board.PlaceEntity(new Coordinate(ROWS / 2 - 1, COLS / 2), new Boulder());
@@ -35,6 +35,9 @@ public static class LevelBuilder
         board.PlaceEntity(new Coordinate(ROWS / 2, COLS / 2 - 1), new Boulder());
         board.PlaceEntity(new Coordinate(ROWS / 2, COLS / 2 + 1), new Boulder());
 
+        // Place some fire for the player to interact with
+        board.PlaceEntity(new Coordinate(ROWS / 2 - 2, COLS / 2), new Fire());
+        board.PlaceEntity(new Coordinate(ROWS / 2 + 2, COLS / 2), new Fire());
         return board;
     }
 }
