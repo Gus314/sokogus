@@ -32,4 +32,12 @@ public class Coordinate
     {
         return HashCode.Combine(Row, Column);
     }
+
+    internal Direction DirectionFrom(Coordinate currentPosition)
+    {
+        var rowOffset = Row - currentPosition.Row;
+        var colOffset = Column - currentPosition.Column;
+        return Direction.Up.FromOffset(rowOffset, colOffset);
+    }
+
 }

@@ -1,6 +1,6 @@
 namespace SokoGus.Utilities;
 
-public enum Direction{Up, Down, Left, Right}
+public enum Direction { Up, Down, Left, Right }
 
 public static class DirectionExtensions
 {
@@ -14,5 +14,13 @@ public static class DirectionExtensions
             Direction.Right => (0, 1),
             _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null)
         };
-    } 
-}   
+    }
+    public static Direction FromOffset(this Direction _, int rowOffset, int colOffset)
+    {
+        return rowOffset > 0 ? Direction.Down :
+               rowOffset < 0 ? Direction.Up :
+               colOffset > 0 ? Direction.Right :
+               colOffset < 0 ? Direction.Left :
+                Direction.Up; // Default direction if no offset is provided. This may happen, eg on teleport.
+    }
+}

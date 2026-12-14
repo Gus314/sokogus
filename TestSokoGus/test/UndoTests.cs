@@ -6,6 +6,40 @@ using Xunit;
 public class UndoTests
 {
     [Fact]
+    public void Undo_ShouldRestoreEntityLastMove()
+    {
+        var board = new Board(24, 32);
+        var entity = new Boulder();
+        board.PlaceEntity(new Coordinate(10, 10), entity);
+        board.TryMoveEntity(entity, new Coordinate(10, 11));
+        board.TryMoveEntity(entity, new Coordinate(11, 11));
+        board.Undo();
+        // Get the new boulder entity.
+        var newEntity = board.GetEntitiesAt(new Coordinate(10, 11))[0];
+        Assert.Equal(Direction.Right, newEntity.LastMove);
+    }
+
+
+    [Fact]
+    public void Undo_ShouldRevertPortalInteraction()
+    {
+        var board = new Board(24, 32);
+        var portal1 = new Portal();
+        var portal2 = new Portal();
+        portal1.RegisterPortalPair(portal2);
+        board.PlaceEntity(new Coordinate(10, 10), portal1);
+        board.PlaceEntity(new Coordinate(15, 15), portal2);
+        var entity = new Boulder();
+        board.PlaceEntity(new Coordinate(9, 10), entity);
+        board.TryMoveEntity(entity, new Coordinate(10, 10));
+        Assert.Equal(new Coordinate(16, 15), entity.Position);
+        board.Undo();
+
+        var entityAtPosition = board.GetEntitiesAt(new Coordinate(9, 10))[0];
+        Assert.Equal(new Coordinate(9, 10), entityAtPosition.Position);
+    }
+
+    [Fact]
     public void Undo_ShouldUndoConveyorMove()
     {
         var board = new Board(3, 3);

@@ -10,43 +10,40 @@ public class TeleporterTests
     public void Teleporter_ShouldTeleportPlayer()
     {
         var board = new Board(24, 32);
-        var player = board.player;
         var destination = new Destination();
         var teleporter = new Teleporter(destination);
-        board.PlaceEntity(new Coordinate(12, 16), player);
+        board.PlaceEntity(new Coordinate(13, 16), board.player);
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
         board.PlaceEntity(new Coordinate(20, 20), destination);
-        board.TryMoveEntity(player, new Coordinate(13, 17));
-        Assert.Equal(destination.Position, player.Position);
+        board.TryMoveEntity(board.player, new Coordinate(13, 17));
+        Assert.Equal(destination.Position, board.player.Position);
     }
 
     [Fact]
     public void Teleporter_ShouldNotTeleportPlayerIfNotSteppedOn()
     {
         var board = new Board(24, 32);
-        var player = board.player;
         var destination = new Destination();
         var teleporter = new Teleporter(destination);
-        board.PlaceEntity(new Coordinate(12, 16), player);
-        var startingPosition = player.Position;
+        board.PlaceEntity(new Coordinate(12, 16), board.player);
+        var startingPosition = board.player.Position;
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
         board.PlaceEntity(new Coordinate(20, 20), destination);
-        Assert.Equal(startingPosition, player.Position);
+        Assert.Equal(startingPosition, board.player.Position);
     }
 
     [Fact]
     public void Teleporter_ShouldNotTeleportPlayerBackAndForth()
     {
         var board = new Board(24, 32);
-        var player = board.player;
         var destination = new Destination();
         var teleporter = new Teleporter(destination);
-        board.PlaceEntity(new Coordinate(12, 16), player);
+        board.PlaceEntity(new Coordinate(12, 16), board.player);
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
         board.PlaceEntity(new Coordinate(20, 20), destination);
-        board.TryMoveEntity(player, new Coordinate(13, 17));
-        Assert.Equal(destination.Position, player.Position);
-        board.TryMoveEntity(player, destination.Position);
-        Assert.Equal(destination.Position, player.Position);
+        board.TryMoveEntity(board.player, new Coordinate(13, 17));
+        Assert.Equal(destination.Position, board.player.Position);
+        board.TryMoveEntity(board.player, destination.Position);
+        Assert.Equal(destination.Position, board.player.Position);
     }
 }

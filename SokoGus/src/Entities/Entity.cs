@@ -8,11 +8,13 @@ namespace SokoGus.Entities
 {
     public abstract class Entity
     {
+        public Direction LastMove { get; set; }
         private Guid id = Guid.NewGuid();
 
         public Entity()
         {
             Position = new Coordinate(0, 0);
+            LastMove = Direction.Up;
         }
 
         public virtual void OnContact(Entity other)

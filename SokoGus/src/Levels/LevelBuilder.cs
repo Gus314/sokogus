@@ -55,6 +55,13 @@ public static class LevelBuilder
         board.PlaceEntity(new Coordinate(ROWS / 2 + 1, COLS / 2 - 1), new Conveyor(Direction.Left));
         board.PlaceEntity(new Coordinate(ROWS / 2 + 1, COLS / 2 + 1), new Conveyor(Direction.Right));
 
+        // Place two paired portals
+        var portal1 = new Portal();
+        var portal2 = new Portal();
+        portal1.RegisterPortalPair(portal2);
+        board.PlaceEntity(new Coordinate(6, 6), portal1);
+        board.PlaceEntity(new Coordinate(18, 18), portal2);
+
         return board;
     }
 }

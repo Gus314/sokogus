@@ -131,14 +131,17 @@ public class Board
     public bool TryMoveEntity(Entity entity, Coordinate newPosition)
     {
         actionDepth++;
+        var oldLastMove = entity.LastMove;
+        var currentPosition = GetEntityPosition(entity);
         var oldBoard = DeepClone();
+        entity.LastMove = newPosition.DirectionFrom(currentPosition);
 
         if (!CanMoveEntity(entity, newPosition.Row, newPosition.Column))
         {
             actionDepth--;
+            entity.LastMove = oldLastMove; // Restore last move.
             return false;
         }
-        var currentPosition = GetEntityPosition(entity);
 
         // If the target cell has a pushable entity, attempt to push it.
         var targetCell = _grid[newPosition.Row, newPosition.Column];
