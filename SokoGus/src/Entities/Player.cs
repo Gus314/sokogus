@@ -21,5 +21,9 @@ namespace SokoGus.Entities
         }
 
         public override char Representation => '@';
+
+        public override bool IsPushable => false;
+
+        public override bool CanEnter => false;
     }
 }   

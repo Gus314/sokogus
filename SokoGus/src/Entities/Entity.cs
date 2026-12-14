@@ -1,13 +1,19 @@
 
 
+using SokoGus.Utilities;
+
 namespace SokoGus.Entities
 {
     public abstract class Entity
     {
         public abstract char Representation { get; }
-        public (int, int) Position { get; private set;}
+        public Coordinate Position { get; private set;}
 
-        public Action<(int, int)> RegisterBoard(Board board)
+        public abstract bool IsPushable { get; }
+
+        public abstract bool CanEnter { get; }
+
+        public Action<Coordinate> RegisterBoard(Board board)
         {
             return pos => Position = pos;
         }
@@ -17,6 +23,15 @@ namespace SokoGus.Entities
             var clone = (Entity)MemberwiseClone();
             clone.Position = Position;
             return clone;
+        }
+
+        public bool Offset(Direction direction)
+        {
+            var (rowOffset, columnOffset) = direction.ToOffset();
+            Position = new Coordinate(Position.Row + rowOffset, Position.Column + columnOffset);
+            if (Position.Row < 0 || Position.Column < 0)
+                return false;
+            return true;
         }
     }
 }   

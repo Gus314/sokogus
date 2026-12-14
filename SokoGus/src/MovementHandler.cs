@@ -1,9 +1,10 @@
 using SokoGus;
 using SokoGus.Entities;
+using SokoGus.Utilities;
 
 public class MovementHandler
 {
-    public static (int, int) GetPlayerPosition()
+    public static Coordinate GetPlayerPosition()
     {
         return Player.Instance.Position;
     }
@@ -17,59 +18,26 @@ public class MovementHandler
             return;
         }
 
-        var (row, col) = Player.Instance.Position;
+        var row = Player.Instance.Position.Row;
+        var col = Player.Instance.Position.Column;
 
-        bool IsWall(int r, int c) => board.GetEntitiesAt(r, c).Count > 0 && board.GetEntitiesAt(r, c)[^1] is Wall;
+        // Use CanMove to check if the player can move to the target position
         var ROWS = board.Rows;
         var COLS = board.Cols;
         switch (key)
         {
             case ConsoleKey.UpArrow:
-                if (row > 0)
-                {
-                    if (!IsWall(row - 1, col))
-                    {
-                        var prevRow = row;
-                        row--;
-                        board.MoveEntity(prevRow, col, row, col, Player.Instance);
-                    }
-                }
+                board.TryMoveEntity(Player.Instance, new Coordinate(row - 1, col));
                 break;
             case ConsoleKey.DownArrow:
-                if (row < ROWS - 1)
-                {
-                    if (!IsWall(row + 1, col))
-                    {
-                        var prevRow = row;
-                        row++;
-                        board.MoveEntity(prevRow, col, row, col, Player.Instance);
-                    }
-                }
+                board.TryMoveEntity(Player.Instance, new Coordinate(row + 1, col));
                 break;
             case ConsoleKey.LeftArrow:
-                if (col > 0)
-                {
-                    if (!IsWall(row, col - 1))
-                    {
-                        var prevCol = col;
-                        col--;
-                        board.MoveEntity(row, prevCol, row, col, Player.Instance);
-                    }
-                }
+                board.TryMoveEntity(Player.Instance, new Coordinate(row, col - 1));
                 break;
             case ConsoleKey.RightArrow:
-                if (col < COLS - 1)
-                {
-                    if (!IsWall(row, col + 1))
-                    {
-                        var prevCol = col;
-                        col++;
-                        board.MoveEntity(row, prevCol   , row, col, Player.Instance);
-                    }
-                }
+                board.TryMoveEntity(Player.Instance, new Coordinate(row, col + 1));
                 break;
         }
-        row = Math.Max(0, Math.Min(row, ROWS - 1));
-        col = Math.Max(0, Math.Min(col, COLS - 1)); 
     }
 }

@@ -1,37 +1,10 @@
 using System;
 using System.Collections.Generic;
 using SokoGus.Entities;
+using SokoGus.Utilities;
 
-/*
-Title:
-Add Pushable Boulders
+// Replaces (row, col) with new coordinates for entities
 
-Context:
-The ability to push boulders should make for a much more interesting game.
-
-In Scope:
-1. Create a boulder entity, represented by 'o'.
-2. If the player attempts to move into a boulder and there is nothing
-in the way, it should be moved in the same direction the player just moved.
-3. If the player attempts to move into a boulder and there is something in the
-way, the player should not be able to move.
-4. Initialise the game with a board containing 4 boulders, none against edges.
-
-Out of Scope:
-N/A
-
-Dependencies:
-undo
-
-Acceptance Criteria:
-1. The game initialises with a board containing 4 boulders, none against
-edges.
-2. The boulders are represented by 'o'.
-3. If the player attempts to move into a boulder and there is nothing
-in the way, it should be moved in the same direction the player just moved.
-4. If the player attempts to move into a boulder and there is something in the
-way, the player should not be able to move.
-*/
 
 namespace SokoGus;
 
@@ -39,7 +12,7 @@ public class Board
 {   
     private const int UNDO_BUFFER_SIZE = 256;
     private readonly List<Entity>[,] _grid;
-    private readonly Dictionary<Entity, Action<(int, int)>> _entityPositionSetters;
+    private readonly Dictionary<Entity, Action<Coordinate>> _entityPositionSetters;
     public int Rows { get; }
     public int Cols { get; }
     private readonly DropoutStack<List<(Entity, Entity)>> _undoStack = new DropoutStack<List<(Entity, Entity)>>(UNDO_BUFFER_SIZE);
@@ -60,9 +33,9 @@ public class Board
         
         foreach (var (entity, previousState) in moveList)
         {
-            var (row, col) = GetEntityPosition(entity);
-            RemoveEntity(row, col, entity);
-            PlaceEntity(previousState.Position.Item1, previousState.Position.Item2, entity);
+            var pos = GetEntityPosition(entity);
+            RemoveEntity(pos.Row, pos.Column, entity);
+            PlaceEntity(previousState.Position, entity);
             if (_entityPositionSetters.ContainsKey(entity))
             {
                 _entityPositionSetters[entity](previousState.Position);
@@ -76,7 +49,7 @@ public class Board
         Rows = height;
         Cols = width;
         _grid = new List<Entity>[height, width];
-        _entityPositionSetters = new Dictionary<Entity, Action<(int, int)>>();
+        _entityPositionSetters = new Dictionary<Entity, Action<Coordinate>>();
 
         for (int i = 0; i < height; i++)
         {
@@ -87,14 +60,16 @@ public class Board
         }
     }
 
-    public void PlaceEntity(int row, int col, Entity entity)
+    public void PlaceEntity(Coordinate coordinate, Entity entity)
     {
+        var row = coordinate.Row;
+        var col = coordinate.Column;
         _grid[row, col].Add(entity);
         if (!_entityPositionSetters.ContainsKey(entity))
         {
             _entityPositionSetters[entity] = entity.RegisterBoard(this);
         }
-        _entityPositionSetters[entity]((row, col));
+        _entityPositionSetters[entity](new Coordinate(row, col));
     }
 
     private void RemoveEntity(int row, int col, Entity entity)
@@ -102,90 +77,73 @@ public class Board
         _grid[row, col].Remove(entity);
     }
 
-    public void MoveEntity(Entity entity, int newRow, int newCol)
+    public bool TryMoveEntity(Entity entity, Coordinate newPosition)
     {
-        if(!CanMoveEntity(entity, newRow, newCol)) return;
+        if(!CanMoveEntity(entity, newPosition.Row, newPosition.Column)) return false;
 
-        var (row, col) = GetEntityPosition(entity);
-        MoveEntity(row, col, newRow, newCol, entity);
-    }
+        var currentPosition = GetEntityPosition(entity);
+        var moveList = new List<(Entity, Entity)>();
 
-    public bool CanMoveEntity(Entity entity, int newRow, int newCol)
-    {
-        // Cannot move entity into wall
-        if (newRow >= 0 && newRow < Rows && newCol >= 0 && newCol < Cols)
+        // If the target cell has a pushable entity, attempt to push it.
+        var targetCell = _grid[newPosition.Row, newPosition.Column];
+        if (targetCell.Count > 0 && targetCell[^1].IsPushable)
         {
-            var targetCell = _grid[newRow, newCol];
-            foreach (var entityInCell in targetCell)
-            {
-                if (entityInCell is Wall)
-                {
-                    return false;
-                }
-            }
+            var pushable = targetCell[^1];
+            var pushableNewRow = newPosition.Row + (newPosition.Row - currentPosition.Row);
+            var pushableNewCol = newPosition.Column + (newPosition.Column - currentPosition.Column);
+            // Movability checks already consider chain validity.
+            var previousState = pushable.Clone();
+            RemoveEntity(newPosition.Row, newPosition.Column, pushable);
+            PlaceEntity(new Coordinate(pushableNewRow, pushableNewCol), pushable);
+            moveList.Add((pushable, previousState));
         }
 
-        if (entity is Boulder)
-        {
-            // Cannot move boulder if the next cell is out of bounds 
-            // or a wall
-            if (newRow >= 0 && newRow < Rows && newCol >= 0 && newCol < Cols)
-            {
-                var nextCell = _grid[newRow, newCol];
-                // Check if the next cell contains a wall, or a boulder, not only looking at the last index
-                foreach (var entityInCell in nextCell)
-                {
-                    if (entityInCell is Wall|| entityInCell is Boulder)
-                    {
-                        return false;
-                    }
-                }
-                return true;
-            }
-
-            return false;
-        }
+        var entityPreviousState = entity.Clone();
+        RemoveEntity(currentPosition.Row, currentPosition.Column, entity);
+        PlaceEntity(newPosition, entity);
+        moveList.Add((entity, entityPreviousState));
+        RecordMove(moveList);
         return true;
     }
 
-    public void MoveEntity(int row, int col, int newRow, int newCol, Entity entity)
+    private bool CanMoveEntity(Entity entity, int newRow, int newCol)
     {
-        if (row == newRow && col == newCol) return;
-        var moveList = new List<(Entity, Entity)>();
-
-        // If the player is moving onto a boulder, check if it can be pushed.
-        if (entity is Player && _grid[newRow, newCol].Count > 0 && _grid[newRow, newCol][^1] is Boulder boulder)
+        if (newRow < 0 || newRow >= Rows || newCol < 0 || newCol >= Cols)
         {
-            var boulderNewRow = newRow + (newRow - row);
-            var boulderNewCol = newCol + (newCol - col);
-            if (!CanMoveEntity(boulder, boulderNewRow, boulderNewCol))
-            {
-                return; // Cannot move the player if the boulder cannot be pushed.
-            }
-
-            // Move the boulder first before moving the player.
-            var previousState = boulder.Clone();
-            _grid[newRow, newCol].Remove(boulder);
-            _grid[boulderNewRow, boulderNewCol].Add(boulder);
-            if (_entityPositionSetters.ContainsKey(boulder))
-            {
-                _entityPositionSetters[boulder]((boulderNewRow, boulderNewCol));
-            }
-            moveList.Add((boulder, previousState));
+            return false;
         }
 
-
-        if (_grid[row, col].Remove(entity))
+        // If the target cannot be entered then it must be pushable.
+        var targetCell = _grid[newRow, newCol];
+        if(targetCell.Count == 0)
         {
-            var previousState = entity.Clone();
-            _grid[newRow, newCol].Add(entity);  
-            if (_entityPositionSetters.ContainsKey(entity))
-            {
-                _entityPositionSetters[entity]((newRow, newCol));
-            }
-            moveList.Add((entity, previousState));
-            RecordMove(moveList); 
+            return true;
         }
+
+        if (targetCell.Count > 0 && targetCell[^1].CanEnter)
+        {
+            return true;
+        }
+        
+        if (entity.IsPushable)
+        {   // If the entity itself is pushable, it cannot move into an occupied cell.
+            return false;
+        }
+
+        // An entity can be moved if the target can be pushed but only 
+        // if the chain of pushes can be successfully completed.
+        if (targetCell.Count > 0 && targetCell[^1].IsPushable)
+        {
+            var pushable = targetCell[^1];
+            var pushableNewRow = newRow + (newRow - entity.Position.Row);
+            var pushableNewCol = newCol + (newCol - entity.Position.Column);
+            if (CanMoveEntity(pushable, pushableNewRow, pushableNewCol))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public void Display()
@@ -206,7 +164,7 @@ public class Board
         return _grid[row, col];
     }
 
-    public (int, int) GetEntityPosition(Entity entity)
+    public Coordinate GetEntityPosition(Entity entity)
     {
         for (int r = 0; r < Rows; r++)
         {
@@ -214,10 +172,10 @@ public class Board
             {
                 if (_grid[r, c].Contains(entity))
                 {
-                    return (r, c);
+                    return new Coordinate(r, c);
                 }
             }
         }
-        return (0, 0);
+        return new Coordinate(0, 0);
     }
 }
