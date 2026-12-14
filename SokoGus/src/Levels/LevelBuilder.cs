@@ -38,6 +38,12 @@ public static class LevelBuilder
         // Place some fire for the player to interact with
         board.PlaceEntity(new Coordinate(ROWS / 2 - 2, COLS / 2), new Fire());
         board.PlaceEntity(new Coordinate(ROWS / 2 + 2, COLS / 2), new Fire());
+
+        // Place a teleporter and its destination
+        var destination = new Destination();
+        var teleporter = new Teleporter(destination);
+        board.PlaceEntity(new Coordinate(ROWS / 2 - 3, COLS / 2), teleporter);
+        board.PlaceEntity(new Coordinate(ROWS / 2 + 3, COLS / 2), destination);
         return board;
     }
 }

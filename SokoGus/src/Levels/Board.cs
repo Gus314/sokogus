@@ -78,6 +78,26 @@ public class Board
         _grid[entity.Position.Row, entity.Position.Column].Remove(entity);
     }
 
+    private void UpdateContactables(Coordinate coordinate, Entity entity)
+    {
+        // It is possible for the contactables list to change during iteration, 
+        // eg if fire destroys a boulder, so we keep trying until no changes occur.
+        var contactables = _grid[coordinate.Row, coordinate.Column];
+        var keepTrying = true;
+        while (keepTrying)
+        {
+            var initialCount = contactables.Count;
+            for (var i = 0; i < contactables.Count; i++)
+            {
+                if (contactables.Count > i)
+                {
+                    contactables[i].OnContact(entity);
+                }
+            }
+            keepTrying = contactables.Count != initialCount; // Continue if the count changed.
+        }
+    }
+
     public bool TryMoveEntity(Entity entity, Coordinate newPosition)
     {
         var oldBoard = DeepClone();
@@ -97,31 +117,13 @@ public class Board
             var previousState = pushable.Clone();
             RemoveEntity(new Coordinate(newPosition.Row, newPosition.Column), pushable);
             PlaceEntity(new Coordinate(pushableNewRow, pushableNewCol), pushable);
-            var contactables = _grid[pushableNewRow, pushableNewCol];
-            var keepTrying = true;
-            // It is possible for the contactables list to change during iteration, 
-            // eg if fire destroys a boulder, so we keep trying until no changes occur.
-            while (keepTrying)
-            {
-                var initialCount = contactables.Count;
-                for (var i = 0; i < contactables.Count; i++)
-                {
-                    if (contactables.Count > i)
-                    {
-                        contactables[i].OnContact(pushable);
-                    }
-                }
-                keepTrying = contactables.Count != initialCount; // Continue if the count changed.
-            }
+            UpdateContactables(new Coordinate(pushableNewRow, pushableNewCol), pushable);
         }
 
         var entityPreviousState = entity.Clone();
         RemoveEntity(currentPosition, entity);
         PlaceEntity(newPosition, entity);
-        foreach (var e in _grid[newPosition.Row, newPosition.Column])
-        {
-            e.OnContact(entity);
-        }
+        UpdateContactables(new Coordinate(newPosition.Row, newPosition.Column), entity);
 
         _undoStack.PushDiff(oldBoard, this.DeepClone());
         return true;

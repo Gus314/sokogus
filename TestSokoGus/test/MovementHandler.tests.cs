@@ -44,12 +44,17 @@ public class MovementHandlerTests
         var board = new Board(5, 5);
         var player = Player.Instance;
         var wall = new Wall();
+
         board.PlaceEntity(new Coordinate(2, 2), player);
         board.PlaceEntity(new Coordinate(3, 2), wall);
 
+        var positionBeforeMove = player.Position;
         MovementHandler.HandleMovement(board, ConsoleKey.DownArrow);
-        Assert.Equal(2, Player.Instance.Position.Row);
-        Assert.Equal(2, Player.Instance.Position.Column);
+
+        Assert.Equal(positionBeforeMove.Row, player.Position.Row);
+        Assert.Equal(positionBeforeMove.Column, player.Position.Column);
+        Assert.Equal(2, player.Position.Row);
+        Assert.Equal(2, player.Position.Column);
     }
     #endregion
 
