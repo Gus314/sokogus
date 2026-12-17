@@ -40,6 +40,8 @@ namespace SokoGus
         }
 
         private double lastCheck = 0;
+        private bool hasWon = false;
+
         protected override void Update(GameTime gameTime)
         {
             if (gameTime.TotalGameTime.TotalMilliseconds - lastCheck < 100)
@@ -51,7 +53,7 @@ namespace SokoGus
             MovementHandler.HandleMovement(board, key);
             if (board.AreAllGoalsFilled())
             {
-                spriteBatch.DrawString(Content.Load<SpriteFont>("DefaultFont"), "You win!", new Vector2(100, 100), Color.White);
+                hasWon = true;
             }
             base.Update(gameTime);
         }
@@ -75,42 +77,51 @@ namespace SokoGus
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             spriteBatch.Begin(SpriteSortMode.FrontToBack, BlendState.AlphaBlend);
-            for (int y = 0; y < board.Rows; y++)
+            if (hasWon)
             {
-                for (int x = 0; x < board.Cols; x++)
+                string path = $"./graphics/victory.png";
+                var texture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead(path));
+                spriteBatch.Draw(texture, new Rectangle(0, 0, 1920, 1080), Color.White);
+            }
+            else
+            {
+                for (int y = 0; y < board.Rows; y++)
                 {
-                    var entities = board.GetEntitiesAt(y, x);
-                    var rectangle = new Rectangle(x * TileSize, y * TileSize, TileSize, TileSize);
-                    var maskColor = Color.White;
-                    spriteBatch.Draw(floorTexture, rectangle, null, maskColor, 0f, Vector2.Zero, SpriteEffects.None, 0f);
-
-                    foreach (var next in entities)
+                    for (int x = 0; x < board.Cols; x++)
                     {
-                        var layerDepth = 0f;
-                        var texture = GetTexture(next);
-                        layerDepth = (next is Boulder || next is Player) ? 1.0f : 0.5f;
+                        var entities = board.GetEntitiesAt(y, x);
+                        var rectangle = new Rectangle(x * TileSize, y * TileSize, TileSize, TileSize);
+                        var maskColor = Color.White;
+                        spriteBatch.Draw(floorTexture, rectangle, null, maskColor, 0f, Vector2.Zero, SpriteEffects.None, 0f);
 
-                        var rotation = 0f;
-                        if (next is Conveyor conveyor)
+                        foreach (var next in entities)
                         {
-                            switch (conveyor.Facing)
-                            {
-                                case Direction.Up:
-                                    rotation = 0f;
-                                    break;
-                                case Direction.Right:
-                                    rotation = MathHelper.PiOver2;
-                                    break;
-                                case Direction.Down:
-                                    rotation = MathHelper.Pi;
-                                    break;
-                                case Direction.Left:
-                                    rotation = -MathHelper.PiOver2;
-                                    break;
-                            }
-                        }
+                            var layerDepth = 0f;
+                            var texture = GetTexture(next);
+                            layerDepth = (next is Boulder || next is Player) ? 1.0f : 0.5f;
 
-                        spriteBatch.Draw(texture, rectangle, null, maskColor, rotation, Vector2.Zero, SpriteEffects.None, layerDepth);
+                            var rotation = 0f;
+                            if (next is Conveyor conveyor)
+                            {
+                                switch (conveyor.Facing)
+                                {
+                                    case Direction.Up:
+                                        rotation = 0f;
+                                        break;
+                                    case Direction.Right:
+                                        rotation = MathHelper.PiOver2;
+                                        break;
+                                    case Direction.Down:
+                                        rotation = MathHelper.Pi;
+                                        break;
+                                    case Direction.Left:
+                                        rotation = -MathHelper.PiOver2;
+                                        break;
+                                }
+                            }
+
+                            spriteBatch.Draw(texture, rectangle, null, maskColor, rotation, Vector2.Zero, SpriteEffects.None, layerDepth);
+                        }
                     }
                 }
             }
