@@ -6,7 +6,8 @@ namespace SokoGus.Entities
     public class Teleporter : Entity
     {
         public Destination Destination { get; set; }
-        public Teleporter(Destination destination)
+
+        public void RegisterDestination(Destination destination)
         {
             Destination = destination;
         }

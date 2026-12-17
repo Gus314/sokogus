@@ -11,7 +11,8 @@ public class TeleporterTests
     {
         var board = new Board(24, 32);
         var destination = new Destination();
-        var teleporter = new Teleporter(destination);
+        var teleporter = new Teleporter();
+        teleporter.RegisterDestination(destination);
         board.PlaceEntity(new Coordinate(13, 16), board.player);
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
         board.PlaceEntity(new Coordinate(20, 20), destination);
@@ -24,7 +25,8 @@ public class TeleporterTests
     {
         var board = new Board(24, 32);
         var destination = new Destination();
-        var teleporter = new Teleporter(destination);
+        var teleporter = new Teleporter();
+        teleporter.RegisterDestination(destination);
         board.PlaceEntity(new Coordinate(12, 16), board.player);
         var startingPosition = board.player.Position;
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
@@ -37,7 +39,8 @@ public class TeleporterTests
     {
         var board = new Board(24, 32);
         var destination = new Destination();
-        var teleporter = new Teleporter(destination);
+        var teleporter = new Teleporter();
+        teleporter.RegisterDestination(destination);
         board.PlaceEntity(new Coordinate(12, 16), board.player);
         board.PlaceEntity(new Coordinate(13, 17), teleporter);
         board.PlaceEntity(new Coordinate(20, 20), destination);

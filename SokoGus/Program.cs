@@ -4,7 +4,7 @@ using SokoGus.Levels;
 
 
 // Get the board from a level builder
-var board = LevelBuilder.BuildLevel(24, 32);
+var board = LevelBuilder.BuildLevel();
 
 while (true)
 {
