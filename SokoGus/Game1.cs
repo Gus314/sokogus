@@ -119,8 +119,8 @@ namespace SokoGus
                                         break;
                                 }
                             }
-
-                            spriteBatch.Draw(texture, rectangle, null, maskColor, rotation, Vector2.Zero, SpriteEffects.None, layerDepth);
+                            var origin = new Vector2(texture.Width / 2f, texture.Height / 2f);
+                            spriteBatch.Draw(texture, rectangle, null, maskColor, rotation, origin, SpriteEffects.None, layerDepth);
                         }
                     }
                 }
