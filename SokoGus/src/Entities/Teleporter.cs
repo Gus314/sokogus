@@ -23,6 +23,15 @@ namespace SokoGus.Entities
             base.OnContact(other);
             if (Destination != null)
             {
+                var entitiesAtDestination = board.GetEntitiesAt(Destination.Position);
+                for (int i = 0; i < entitiesAtDestination.Count; i++)
+                {
+                    if (!entitiesAtDestination[i].CanEnter)
+                    {
+                        return;
+                    }
+                }
+
                 board.RemoveEntity(other);
                 board.PlaceEntity(Destination.Position, other);
             }

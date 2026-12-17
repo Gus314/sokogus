@@ -11,11 +11,13 @@ namespace SokoGus
         private GraphicsDeviceManager _graphics;
         private SpriteBatch spriteBatch;
 
+        private Texture2D floorTexture;
         private Board board;
         public Game1()
         {
 
             _graphics = new GraphicsDeviceManager(this);
+            _graphics.HardwareModeSwitch = false;
             board = LevelBuilder.BuildLevel();
         }
 
@@ -23,7 +25,7 @@ namespace SokoGus
         {
             _graphics.PreferredBackBufferWidth = 800;
             _graphics.PreferredBackBufferHeight = 600;
-            Window.Position = new Point(100, 100);
+            _graphics.IsFullScreen = true;
             _graphics.ApplyChanges();
 
             spriteBatch = new SpriteBatch(_graphics.GraphicsDevice);
@@ -33,7 +35,7 @@ namespace SokoGus
 
         protected override void LoadContent()
         {
-            // TODO: use this.Content to load your game content here
+            floorTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/floor.png"));
         }
 
         private double lastCheck = 0;
@@ -48,11 +50,21 @@ namespace SokoGus
             MovementHandler.HandleMovement(board, key);
             if (board.AreAllGoalsFilled())
             {
-                // TODO: Display win text visually
-                System.Console.WriteLine("You win!");
-                Exit();
+                spriteBatch.DrawString(Content.Load<SpriteFont>("DefaultFont"), "You win!", new Vector2(100, 100), Color.White);
             }
             base.Update(gameTime);
+        }
+
+        private Dictionary<Type, Texture2D> textures = new Dictionary<Type, Texture2D>();
+
+        private Texture2D GetTexture(Entity entity)
+        {
+            if (!textures.ContainsKey(entity.GetType()))
+            {
+                string path = $"./graphics/entities/{entity.GetType().Name.ToLower()}.png";
+                textures[entity.GetType()] = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead(path));
+            }
+            return textures[entity.GetType()];
         }
 
         protected override void Draw(GameTime gameTime)
@@ -61,63 +73,15 @@ namespace SokoGus
 
             spriteBatch.Begin();
             for (int y = 0; y < board.Rows; y++)
+            {
                 for (int x = 0; x < board.Cols; x++)
                 {
+
                     var first = board.GetEntitiesAt(y, x).FirstOrDefault();
-                    if (first != null)
-                    {
-                        if (first is Boulder)
-                        {
-                            Texture2D boulderTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/boulder.png"));
-                            spriteBatch.Draw(boulderTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Conveyor)
-                        {
-                            Texture2D conveyorTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/conveyor.png"));
-                            spriteBatch.Draw(conveyorTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Teleporter)
-                        {
-                            Texture2D teleporterTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/teleporter.png"));
-                            spriteBatch.Draw(teleporterTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Player)
-                        {
-                            Texture2D playerTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/player.png"));
-                            spriteBatch.Draw(playerTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Wall)
-                        {
-                            Texture2D wallTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/wall.png"));
-                            spriteBatch.Draw(wallTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Goal)
-                        {
-                            Texture2D goalTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/goal.png"));
-                            spriteBatch.Draw(goalTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Portal)
-                        {
-                            Texture2D portalTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/portal.png"));
-                            spriteBatch.Draw(portalTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Destination)
-                        {
-                            Texture2D destinationTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/destination.png"));
-                            spriteBatch.Draw(destinationTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                        else if (first is Fire)
-                        {
-                            Texture2D fireTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/fire.png"));
-                            spriteBatch.Draw(fireTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                        }
-                    }
-                    else
-                    {
-                        Texture2D floorTexture = Texture2D.FromStream(spriteBatch.GraphicsDevice, File.OpenRead("./graphics/entities/floor.png"));
-                        spriteBatch.Draw(floorTexture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
-                    }
+                    var texture = first != null ? GetTexture(first) : floorTexture;
+                    spriteBatch.Draw(texture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
                 }
+            }
             spriteBatch.End();
             base.Draw(gameTime);
         }

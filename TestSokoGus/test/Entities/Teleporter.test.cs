@@ -7,6 +7,25 @@ using Xunit;
 public class TeleporterTests
 {
     [Fact]
+    public void Teleporter_ShouldNotTeleportPlayerIfDestinationCannotBeEntered()
+    {
+        var board = new Board(24, 32);
+        var destination = new Destination();
+        var teleporter = new Teleporter();
+        teleporter.RegisterDestination(destination);
+        board.PlaceEntity(new Coordinate(13, 16), board.player);
+        board.PlaceEntity(new Coordinate(13, 17), teleporter);
+        board.PlaceEntity(new Coordinate(20, 20), destination);
+        // Place a boulder on the destination to block it
+        var boulder = new Boulder();
+        board.PlaceEntity(new Coordinate(20, 20), boulder);
+        var startingPosition = board.player.Position;
+
+        board.TryMoveEntity(board.player, new Coordinate(13, 17));
+        Assert.Equal(new Coordinate(13, 17), board.player.Position);
+    }
+
+    [Fact]
     public void Teleporter_ShouldTeleportPlayer()
     {
         var board = new Board(24, 32);
