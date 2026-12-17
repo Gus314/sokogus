@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using SokoGus.Entities;
 using SokoGus.Levels;
+using SokoGus.Utilities;
 
 namespace SokoGus
 {
@@ -23,8 +24,8 @@ namespace SokoGus
 
         protected override void Initialize()
         {
-            _graphics.PreferredBackBufferWidth = 800;
-            _graphics.PreferredBackBufferHeight = 600;
+            _graphics.PreferredBackBufferWidth = 1920;
+            _graphics.PreferredBackBufferHeight = 1080;
             _graphics.IsFullScreen = true;
             _graphics.ApplyChanges();
 
@@ -67,19 +68,50 @@ namespace SokoGus
             return textures[entity.GetType()];
         }
 
+        const int TileSize = 64;
+
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            spriteBatch.Begin();
+            spriteBatch.Begin(SpriteSortMode.FrontToBack, BlendState.AlphaBlend);
             for (int y = 0; y < board.Rows; y++)
             {
                 for (int x = 0; x < board.Cols; x++)
                 {
+                    var entities = board.GetEntitiesAt(y, x);
+                    var rectangle = new Rectangle(x * TileSize, y * TileSize, TileSize, TileSize);
+                    var maskColor = Color.White;
+                    spriteBatch.Draw(floorTexture, rectangle, null, maskColor, 0f, Vector2.Zero, SpriteEffects.None, 0f);
 
-                    var first = board.GetEntitiesAt(y, x).FirstOrDefault();
-                    var texture = first != null ? GetTexture(first) : floorTexture;
-                    spriteBatch.Draw(texture, new Rectangle(x * 32, y * 32, 32, 32), Color.White);
+                    foreach (var next in entities)
+                    {
+                        var layerDepth = 0f;
+                        var texture = GetTexture(next);
+                        layerDepth = (next is Boulder || next is Player) ? 1.0f : 0.5f;
+
+                        var rotation = 0f;
+                        if (next is Conveyor conveyor)
+                        {
+                            switch (conveyor.Facing)
+                            {
+                                case Direction.Up:
+                                    rotation = 0f;
+                                    break;
+                                case Direction.Right:
+                                    rotation = MathHelper.PiOver2;
+                                    break;
+                                case Direction.Down:
+                                    rotation = MathHelper.Pi;
+                                    break;
+                                case Direction.Left:
+                                    rotation = -MathHelper.PiOver2;
+                                    break;
+                            }
+                        }
+
+                        spriteBatch.Draw(texture, rectangle, null, maskColor, rotation, Vector2.Zero, SpriteEffects.None, layerDepth);
+                    }
                 }
             }
             spriteBatch.End();
