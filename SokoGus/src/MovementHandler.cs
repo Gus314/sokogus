@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework.Input;
 using SokoGus;
 using SokoGus.Entities;
 using SokoGus.Utilities;
@@ -6,9 +7,9 @@ public class MovementHandler
 {
 
     // Handles player movement on the board based on key input
-    public static void HandleMovement(Board board, ConsoleKey key)
+    public static void HandleMovement(Board board, Keys key)
     {
-        if (key == ConsoleKey.Z)
+        if (key == Keys.Z)
         {
             board.Undo();
             return;
@@ -22,16 +23,16 @@ public class MovementHandler
         var COLS = board.Cols;
         switch (key)
         {
-            case ConsoleKey.UpArrow:
+            case Keys.Up:
                 board.TryMoveEntity(board.player, new Coordinate(row - 1, col));
                 break;
-            case ConsoleKey.DownArrow:
+            case Keys.Down:
                 board.TryMoveEntity(board.player, new Coordinate(row + 1, col));
                 break;
-            case ConsoleKey.LeftArrow:
+            case Keys.Left:
                 board.TryMoveEntity(board.player, new Coordinate(row, col - 1));
                 break;
-            case ConsoleKey.RightArrow:
+            case Keys.Right:
                 board.TryMoveEntity(board.player, new Coordinate(row, col + 1));
                 break;
         }
