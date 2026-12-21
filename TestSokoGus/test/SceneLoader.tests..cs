@@ -26,7 +26,7 @@ namespace TestSokoGus
             SceneBuilder.SetCurrentScene(0);
             for (int i = 0; i < SceneBuilder.SceneCount(); i++)
             {
-                var scene = SceneBuilder.BuildScene($"../../../../SokoGus/scenes/{i + 1}.txt");
+                var scene = SceneBuilder.BuildScene();
                 Assert.NotNull(scene);
             }
             SceneBuilder.SetCurrentScene(0);

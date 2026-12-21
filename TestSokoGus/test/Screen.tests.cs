@@ -16,7 +16,7 @@ public class ScreenTests
 
         Assert.True(surface.IsDirty);
         AssertText(surface, 2, 2, "Welcome to Sisyphus!");
-        AssertText(surface, 2, 9, "Press any key to start the game...");
+        AssertText(surface, 2, 9, "Press any key to start the game.");
         Assert.Equal(Color.Lime, surface[2, 2].Foreground);
         Assert.Equal(Color.Black, surface[2, 2].Background);
     }
@@ -48,8 +48,15 @@ public class ScreenTests
     {
         var surface = new CellSurface(GameScreen.ScreenWidth, GameScreen.ScreenHeight);
         MenuScreen.DrawTo(surface);
+        var scene = new Scene();
+        scene.Entries.Add(new SceneEntry
+        {
+            Portrait = "@",
+            Name = "Sisyphus",
+            Dialogue = "Nice to have some spacious accommodation."
+        });
 
-        SceneScreen.DrawTo(surface);
+        SceneScreen.DrawTo(surface, scene, 0, 0);
 
         Assert.Equal(0, surface[2, 9].Glyph);
     }
