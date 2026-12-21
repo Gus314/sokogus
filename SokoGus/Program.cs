@@ -45,7 +45,11 @@ finally
 void mainMenu()
 {
     Console.Clear();
-    Console.WriteLine("Welcome to SokoGus!");
+    Console.WriteLine("Welcome to Surq!");
+    Console.WriteLine("Press s at any time to skip to the next level.");
+    Console.WriteLine("Press z to undo.");
+    Console.WriteLine("Press r to restart the current level.");
+    Console.WriteLine("Press q to quit the game.");
     Console.WriteLine("Press any key to start the game...");
     Thread.Sleep(1500);
     Console.ReadKey(true);
@@ -53,24 +57,24 @@ void mainMenu()
 
 void mainGameLoop()
 {
-    Console.Clear();
-    Console.WriteLine($"Level {LevelBuilder.CurrentLevelIndex() + 1} of {LevelBuilder.LevelCount()}");
-    List<(int Frequency, int Duration)> levelStart =
-    new()
+    while (LevelBuilder.CurrentLevelIndex() < LevelBuilder.LevelCount())
     {
+        Console.Clear();
+        Console.WriteLine($"Level {LevelBuilder.CurrentLevelIndex() + 1} of {LevelBuilder.LevelCount()}");
+        List<(int Frequency, int Duration)> levelStart =
+        new()
+        {
         (523, 55),  // C5
         (659, 55),  // E5
         (784, 55),  // G5
         (1047, 95)  // C6
-    };
-    Sounds.Play(levelStart);
-    Thread.Sleep(1000); // Give the player a moment to see the level info before starting
-    Console.Clear();
+        };
+        Sounds.Play(levelStart);
+        Thread.Sleep(1000); // Give the player a moment to see the level info before starting
 
-    for (int i = 0; i < LevelBuilder.LevelCount(); i++)
-    {
         // Get the board from a level builder
         var board = LevelBuilder.BuildLevel();
+        Console.Clear();
         board.Display();
 
         while (true)
@@ -81,7 +85,26 @@ void mainGameLoop()
             Thread.Sleep(100);
 
             Console.SetCursorPosition(0, 0);
-            MovementHandler.HandleMovement(board, Console.ReadKey(true).Key);
+            var key = Console.ReadKey(true).Key;
+            if (key == ConsoleKey.S)
+            {
+                Console.Clear();
+                break;
+            }
+
+            if (key == ConsoleKey.R)
+            {
+                LevelBuilder.SetCurrentLevel(LevelBuilder.CurrentLevelIndex() - 1);
+                Console.Clear();
+                break;
+            }
+
+            if (key == ConsoleKey.Q)
+            {
+                Environment.Exit(0);
+            }
+
+            MovementHandler.HandleMovement(board, key);
             board.Display();
 
             if (board.AreAllGoalsFilled())

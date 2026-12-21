@@ -9,7 +9,10 @@ public static class LevelBuilder
 {
     private static List<string> levels = new List<string>()
     {
-        "./levels/1.txt"
+        "./levels/1.txt",
+        "./levels/2.txt",
+        "./levels/3.txt",
+        "./levels/4.txt"
     };
 
     private static LevelLoader loader = new LevelLoader();
@@ -19,6 +22,12 @@ public static class LevelBuilder
     public static int LevelCount()
     {
         return levels.Count;
+    }
+
+    public static void SetCurrentLevel(int levelIndex)
+    {
+        if (levelIndex >= 0 && levelIndex < levels.Count)
+            currentLevelIndex = levelIndex;
     }
 
     public static int CurrentLevelIndex()
