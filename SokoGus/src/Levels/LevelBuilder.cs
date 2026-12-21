@@ -9,10 +9,10 @@ public static class LevelBuilder
 {
     private static List<string> levels = new List<string>()
     {
-        "./levels/1.txt",
-        "./levels/2.txt",
-        "./levels/3.txt",
-        "./levels/4.txt"
+        Path.Combine(AppContext.BaseDirectory, "levels", "1.txt"),
+        Path.Combine(AppContext.BaseDirectory, "levels", "2.txt"),
+        Path.Combine(AppContext.BaseDirectory, "levels", "3.txt"),
+        Path.Combine(AppContext.BaseDirectory, "levels", "4.txt")
     };
 
     private static LevelLoader loader = new LevelLoader();

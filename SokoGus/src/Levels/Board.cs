@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using SadConsole;
+using SadRogue.Primitives;
 using SokoGus.Entities;
 using SokoGus.Utilities;
 
@@ -260,7 +262,7 @@ public class Board
         return false;
     }
 
-    public Entity TopEntity(List<Entity> entities)
+    public Entity? TopEntity(IReadOnlyList<Entity> entities)
     {
         // Return entity at highest depth
         if (entities.Count == 0)
@@ -278,23 +280,42 @@ public class Board
         return topEntity;
     }
 
-    public void Display()
+    public void Render(ICellSurface surface, int offsetX = 0, int offsetY = 0)
     {
-        var originalColor = Console.ForegroundColor;
-        for (int i = 0; i < Rows; i++)
+        for (int row = 0; row < Rows; row++)
         {
-            for (int j = 0; j < Cols; j++)
+            for (int col = 0; col < Cols; col++)
             {
-                var entities = _grid[i, j];
-                var topEntity = TopEntity(entities);
-                var color = topEntity == null ? ConsoleColor.Black : topEntity.Color;
-                Console.ForegroundColor = color;
-                Console.Write(topEntity == null ? '.' : topEntity.Representation);
+                var topEntity = TopEntity(_grid[row, col]);
+                var cell = surface[offsetX + col, offsetY + row];
+                cell.GlyphCharacter = topEntity?.Representation ?? '.';
+                cell.Foreground = topEntity == null ? new Color(45, 45, 45) : GetColor(topEntity.Color);
+                cell.Background = Color.Black;
             }
-            Console.WriteLine();
         }
-        Console.ForegroundColor = originalColor;
+        surface.IsDirty = true;
     }
+
+    private static Color GetColor(ConsoleColor color) => color switch
+    {
+        ConsoleColor.Black => Color.Black,
+        ConsoleColor.DarkBlue => new Color(0, 0, 128),
+        ConsoleColor.DarkGreen => new Color(0, 128, 0),
+        ConsoleColor.DarkCyan => new Color(0, 128, 128),
+        ConsoleColor.DarkRed => new Color(128, 0, 0),
+        ConsoleColor.DarkMagenta => new Color(128, 0, 128),
+        ConsoleColor.DarkYellow => new Color(128, 128, 0),
+        ConsoleColor.Gray => new Color(192, 192, 192),
+        ConsoleColor.DarkGray => new Color(128, 128, 128),
+        ConsoleColor.Blue => Color.Blue,
+        ConsoleColor.Green => Color.Lime,
+        ConsoleColor.Cyan => Color.Cyan,
+        ConsoleColor.Red => Color.Red,
+        ConsoleColor.Magenta => Color.Magenta,
+        ConsoleColor.Yellow => Color.Yellow,
+        ConsoleColor.White => Color.White,
+        _ => Color.White
+    };
 
     public IReadOnlyList<Entity> GetEntitiesAt(int row, int col)
     {
