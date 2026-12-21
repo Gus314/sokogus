@@ -27,7 +27,21 @@ public class Conveyor : Entity
     {
         var currentPosition = board.GetEntityPosition(entity);
         var nextPosition = currentPosition.Move(Facing);
-        board.TryMoveEntity(entity, nextPosition);
+        if (board.TryMoveEntity(entity, nextPosition))
+        {
+            var conveyorSound = new List<(int freq, int durationMs)>
+                {
+                    (85, 12),   // Low motor engage
+                    (110, 12),  // Belt tension
+                    (140, 12),  // Roller spin-up
+                    (175, 12),
+                    (210, 12),  // Peak whir
+                    (0, 12),    // Crisp mechanical gap
+                    (125, 12),  // Gear catch
+                    (90, 16)    // Settling thud
+                };
+            Sounds.Play(conveyorSound);
+        }
     }
 
     public override bool IsPushable => false;

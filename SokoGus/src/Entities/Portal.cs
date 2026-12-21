@@ -1,5 +1,6 @@
 using SadRogue.Primitives;
 using SokoGus.Entities;
+using SokoGus.Utilities;
 
 /*
 Title:
@@ -49,6 +50,15 @@ public class Portal : Entity
         if (PairedPortal != null)
         {
             var newPosition = PairedPortal.Position.Move(entity.LastMove);
+            // If the destination has a pushable entity, attempt to push it.
+            var targetCell = board.GetEntitiesAt(PairedPortal.Position.Move(entity.LastMove));
+            if (targetCell.Count > 0 && targetCell[^1].IsPushable)
+            {
+                var pushable = targetCell[^1];
+                var pushableNewPosition = pushable.Position.Move(entity.LastMove);
+                board.TryMoveEntity(pushable, pushableNewPosition);
+            }
+
             if (board.TryMoveEntity(entity, newPosition))
             {
                 Sounds.Play(new List<(int frequency, int duration)>

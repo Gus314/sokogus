@@ -157,7 +157,6 @@ public class Board
             return false;
         }
 
-        // If the target cell has a pushable entity, attempt to push it.
         var targetCell = _grid[newPosition.Row, newPosition.Column];
         if (targetCell.Count > 0 && targetCell[^1].IsPushable)
         {
