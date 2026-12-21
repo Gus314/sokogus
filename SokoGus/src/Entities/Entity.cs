@@ -32,6 +32,10 @@ namespace SokoGus.Entities
 
         public abstract bool CanEnter { get; }
 
+        public abstract ConsoleColor Color { get; }
+
+        public abstract uint Depth { get; }
+
         public void RegisterBoard(Board board)
         {
             this.board = board;

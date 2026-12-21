@@ -11,7 +11,8 @@ namespace SokoGus.Entities
         {
             Destination = destination;
         }
-
+        public override ConsoleColor Color => ConsoleColor.Green;
+        public override uint Depth => 0;
         public override char Representation => 'T';
 
         public override bool IsPushable => false;

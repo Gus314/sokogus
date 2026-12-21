@@ -226,17 +226,40 @@ public class Board
         return false;
     }
 
+    public Entity TopEntity(List<Entity> entities)
+    {
+        // Return entity at highest depth
+        if (entities.Count == 0)
+        {
+            return null;
+        }
+        Entity topEntity = entities[0];
+        for (int i = 1; i < entities.Count; i++)
+        {
+            if (entities[i].Depth > topEntity.Depth)
+            {
+                topEntity = entities[i];
+            }
+        }
+        return topEntity;
+    }
+
     public void Display()
     {
+        var originalColor = Console.ForegroundColor;
         for (int i = 0; i < Rows; i++)
         {
             for (int j = 0; j < Cols; j++)
             {
                 var entities = _grid[i, j];
-                Console.Write(entities.Count == 0 ? '.' : entities[^1].Representation);
+                var topEntity = TopEntity(entities);
+                var color = topEntity == null ? ConsoleColor.Black : topEntity.Color;
+                Console.ForegroundColor = color;
+                Console.Write(topEntity == null ? '.' : topEntity.Representation);
             }
             Console.WriteLine();
         }
+        Console.ForegroundColor = originalColor;
     }
 
     public IReadOnlyList<Entity> GetEntitiesAt(int row, int col)

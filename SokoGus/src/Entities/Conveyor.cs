@@ -3,6 +3,8 @@ using SokoGus.Utilities;
 
 public class Conveyor : Entity
 {
+    public override ConsoleColor Color => ConsoleColor.DarkGray;
+    public override uint Depth => 0;
 
     public Conveyor(Direction facing)
     {

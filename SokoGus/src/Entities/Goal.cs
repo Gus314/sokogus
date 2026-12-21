@@ -9,4 +9,7 @@ public class Goal : Entity
     public override bool IsPushable => false;
 
     public override bool CanEnter => true;
+
+    public override ConsoleColor Color => IsFilled ? ConsoleColor.Green : ConsoleColor.Yellow;
+    public override uint Depth => 0;
 }

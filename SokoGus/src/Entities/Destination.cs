@@ -26,18 +26,21 @@ Acceptance Criteria:
 
 using System;
 using SokoGus.Entities;
-namespace SokoGus.Entities;
-
-public class Destination : Entity
+namespace SokoGus.Entities
 {
-    public override char Representation => 'D';
 
-    public override bool IsPushable => false;
-
-    public override bool CanEnter => true;
-
-    public override void OnContact(Entity other)
+    public class Destination : Entity
     {
-        base.OnContact(other);
+        public override ConsoleColor Color => ConsoleColor.Blue;
+        public override char Representation => 'D';
+
+        public override bool IsPushable => false;
+
+        public override bool CanEnter => true;
+        public override uint Depth => 0;
+        public override void OnContact(Entity other)
+        {
+            base.OnContact(other);
+        }
     }
 }

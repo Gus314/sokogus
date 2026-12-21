@@ -8,5 +8,8 @@ public class Boulder : Entity
     public override bool IsPushable => true;
     public override bool CanEnter => false;
 
+    public override uint Depth => 1;
+
     public override char Representation => 'o';
+    public override ConsoleColor Color => ConsoleColor.DarkYellow;
 }

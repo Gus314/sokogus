@@ -30,8 +30,11 @@ public class Portal : Entity
 {
     public override bool IsPushable => false;
 
+    public override uint Depth => 0;
     public override bool CanEnter => true;
     public override char Representation => 'P';
+
+    public override ConsoleColor Color => ConsoleColor.Magenta;
 
     public void RegisterPortalPair(Portal other)
     {
