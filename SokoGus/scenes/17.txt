@@ -1,0 +1,9 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "Please. Please, God. Just tell me what you want. Just tell me."
+Portrait: @
+Name: Sisyphus
+Dialogue: "Just tell me."
+Portrait: @
+Name: Sisyphus
+Dialogue: "I'll do anything. I'll tell you anything you want!"

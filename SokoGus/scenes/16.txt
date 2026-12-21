@@ -1,0 +1,3 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "What have I done? I don't understand why you're doing this."

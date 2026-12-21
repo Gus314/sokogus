@@ -1,3 +1,3 @@
 Portrait: @
 Name: Sisyphus
-Dialogue: "Huh, that was slightly more interesting."
+Dialogue: "Wish I'd spent a bit longer in the gym."

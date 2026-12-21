@@ -168,6 +168,7 @@ public class Board
             var previousState = pushable.Clone();
             RemoveEntity(new Coordinate(newPosition.Row, newPosition.Column), pushable);
             PlaceEntity(new Coordinate(pushableNewRow, pushableNewCol), pushable);
+            pushable.LastMove = newPosition.DirectionFrom(currentPosition);
             UpdateContactables(new Coordinate(pushableNewRow, pushableNewCol), pushable);
             Sounds.Play(GetBoulderPushNotes());
         }

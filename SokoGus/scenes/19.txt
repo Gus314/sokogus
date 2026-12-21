@@ -1,0 +1,6 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "Thank you..."
+Portrait: ?
+Name: Unknown
+Dialogue: "Let us continue..."

@@ -1,0 +1,3 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "Oh, we're back to this now."

@@ -32,4 +32,21 @@ public class PortalTests
         board.TryMoveEntity(entity, entity.Position.Move(Direction.Down));
         Assert.Equal(portal2.Position.Move(entity.LastMove), entity.Position);
     }
+
+    // Test boulder being pushed through portal
+    [Fact]
+    public void TestBoulderBeingPushedThroughPortal()
+    {
+        var board = new Board(24, 32);
+        var portal1 = new Portal();
+        var portal2 = new Portal();
+        portal1.RegisterPortalPair(portal2);
+        board.PlaceEntity(new Coordinate(2, 1), portal1);
+        board.PlaceEntity(new Coordinate(4, 4), portal2);
+        var boulder = new Boulder();
+        board.PlaceEntity(new Coordinate(1, 1), boulder);
+        board.PlaceEntity(new Coordinate(0, 1), board.player);
+        board.TryMoveEntity(board.player, board.player.Position.Move(Direction.Down));
+        Assert.Equal(portal2.Position.Move(boulder.LastMove), boulder.Position);
+    }
 }
