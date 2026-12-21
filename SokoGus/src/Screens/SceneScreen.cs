@@ -22,6 +22,7 @@ public sealed class SceneScreen : GameScreenSurface
     {
         if (keyboard.IsKeyPressed(Keys.Enter))
         {
+            numChars = 0;
             index++;
             if (index >= scene.Entries.Count)
             {
@@ -29,6 +30,7 @@ public sealed class SceneScreen : GameScreenSurface
             }
             else
             {
+                lastCharTime = TimeSpan.Zero;
                 Draw();
             }
             return true;
@@ -37,19 +39,52 @@ public sealed class SceneScreen : GameScreenSurface
         return base.ProcessKeyboard(keyboard);
     }
 
+    public override void Update(TimeSpan delta)
+    {
+        base.Update(delta);
+        lastCharTime += delta;
+        if (lastCharTime >= TimeSpan.FromMilliseconds(50))
+        {
+            lastCharTime = TimeSpan.Zero;
+            if (scene != null && index < scene.Entries.Count)
+            {
+                if (numChars < scene.Entries[index].Dialogue.Length)
+                {
+                    numChars++;
+                    var rng = Random.Shared;
+                    var typing = new List<(int Freq, int Ms)>();
+
+                    typing.Add((rng.Next(1100, 1500), rng.Next(10, 18)));
+                    Sounds.Play(typing);
+                }
+            }
+        }
+        Draw();
+    }
+
+    private TimeSpan lastCharTime = TimeSpan.Zero;
+
+    private int numChars = 0;
+
     private void Draw()
     {
         if (scene != null)
-            DrawTo(Surface, scene, index);
+        {
+            DrawTo(Surface, scene, index, numChars);
+        }
     }
 
-    public static void DrawTo(ICellSurface surface, Scene scene, int index)
+    public static void DrawTo(ICellSurface surface, Scene scene, int index, int numChars)
     {
         ClearSurface(surface);
 
         Write(surface, 2, 2, scene.Entries[index].Portrait);
         Write(surface, 12, 2, scene.Entries[index].Name);
-        Write(surface, 2, 4, scene.Entries[index].Dialogue);
-        Write(surface, 2, 8, "Press Enter to continue.");
+
+        var trimmedDialogue = scene.Entries[index].Dialogue.Substring(0, Math.Min(numChars, scene.Entries[index].Dialogue.Length));
+        Write(surface, 2, 4, trimmedDialogue);
+
+        if (numChars >= scene.Entries[index].Dialogue.Length)
+            Write(surface, 2, 8, "Press Enter to continue.");
     }
 }
