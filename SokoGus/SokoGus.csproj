@@ -7,4 +7,17 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+ <ItemGroup>
+  <Content Include="levels\**\*.txt">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+  </Content>
+</ItemGroup>
+
+<Target Name="ZipPublish" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' != ''">
+  <PropertyGroup>
+    <ZipOutputPath>$(PublishDir)../$(AssemblyName)-$(RuntimeIdentifier).zip</ZipOutputPath>
+  </PropertyGroup>
+  <ZipDirectory SourceDirectory="$(PublishDir)" DestinationFile="$(ZipOutputPath)" Overwrite="true" />
+</Target>
 </Project>
