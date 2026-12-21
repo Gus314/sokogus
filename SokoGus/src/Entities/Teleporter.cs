@@ -33,6 +33,14 @@ namespace SokoGus.Entities
                     }
                 }
 
+                Sounds.Play(new List<(int frequency, int duration)>
+                {
+                    (392, 250), // G4
+                    (370, 250), // F#4
+                    (349, 250), // F4
+                    (330, 600)  // E4
+                });
+
                 board.RemoveEntity(other);
                 board.PlaceEntity(Destination.Position, other);
             }

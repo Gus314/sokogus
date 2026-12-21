@@ -25,6 +25,13 @@ public class Board
         if (_undoStack.Count == 0) return;
         var boardDiff = _undoStack.Pop();
 
+        List<(int Frequency, int Duration)> undoSound =
+        new(){
+            (580, 30), // High blip
+            (390, 30)  // Quick drop down
+        };
+        Sounds.Play(undoSound);
+
         foreach (var entity in boardDiff.Item2)
         {
             RemoveEntity(entity.Position, entity);
@@ -140,6 +147,13 @@ public class Board
         {
             actionDepth--;
             entity.LastMove = oldLastMove; // Restore last move.
+
+            List<(int Frequency, int Duration)> blockedMove =
+                [
+                    (165, 35), // Initial contact
+                    (110, 55)  // Dull thud
+                ];
+            Sounds.Play(blockedMove);
             return false;
         }
 
@@ -155,6 +169,7 @@ public class Board
             RemoveEntity(new Coordinate(newPosition.Row, newPosition.Column), pushable);
             PlaceEntity(new Coordinate(pushableNewRow, pushableNewCol), pushable);
             UpdateContactables(new Coordinate(pushableNewRow, pushableNewCol), pushable);
+            Sounds.Play(GetBoulderPushNotes());
         }
 
         var entityPreviousState = entity.Clone();
@@ -168,6 +183,25 @@ public class Board
             _undoStack.PushDiff(oldBoard, this.DeepClone());
         }
         return true;
+    }
+
+    static List<(int Frequency, int Duration)> GetBoulderPushNotes()
+    {
+        var rng = new Random();
+        var notes = new List<(int Frequency, int Duration)>
+    {
+        (45, 15) // Initial push impact
+    };
+
+        // 5 low, gritty scrape steps
+        for (int i = 0; i < 3; i++)
+        {
+            notes.Add((rng.Next(40, 65), rng.Next(5, 15)));
+        }
+
+        // Final heavy settle
+        notes.Add((75, 15));
+        return notes;
     }
 
     private Board DeepClone()

@@ -48,7 +48,16 @@ public class Portal : Entity
         if (PairedPortal != null)
         {
             var newPosition = PairedPortal.Position.Move(entity.LastMove);
-            board.TryMoveEntity(entity, newPosition);
+            if (board.TryMoveEntity(entity, newPosition))
+            {
+                Sounds.Play(new List<(int frequency, int duration)>
+                {
+                    (392, 250), // G4
+                    (370, 250), // F#4
+                    (349, 250), // F4
+                    (330, 600)  // E4
+                });
+            }
         }
     }
 }

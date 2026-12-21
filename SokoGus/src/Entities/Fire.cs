@@ -15,6 +15,10 @@ public class Fire : Entity
         if (other is Boulder)
         {
             board.RemoveEntity(other);
+            var rng = new Random();
+            Sounds.Play(Enumerable.Range(0, 20)
+                .Select(_ => (frequency: rng.Next(120, 480), duration: 25))
+                .ToList());
         }
     }
 
