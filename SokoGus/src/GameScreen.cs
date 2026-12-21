@@ -150,7 +150,7 @@ public sealed class GameScreen : SadConsole.Console
 
         if (state == State.Menu)
         {
-            Write(2, 2, "Welcome to Surq!");
+            Write(2, 2, "Welcome to Sisyphus!");
             Write(2, 4, "Press s at any time to skip to the next level.");
             Write(2, 5, "Press z to undo.");
             Write(2, 6, "Press r to restart the current level.");

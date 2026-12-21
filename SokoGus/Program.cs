@@ -2,7 +2,7 @@ using SadConsole;
 using SadConsole.Configuration;
 using SokoGus;
 
-Settings.WindowTitle = "Surq";
+Settings.WindowTitle = "Sisyphus";
 
 try
 {

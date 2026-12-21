@@ -7,13 +7,24 @@ namespace SokoGus.Levels;
 
 public static class LevelBuilder
 {
-    private static List<string> levels = new List<string>()
+
+    private static List<string> levelPaths = GetLevelPaths();
+
+    private static List<string> GetLevelPaths()
     {
-        Path.Combine(AppContext.BaseDirectory, "levels", "1.txt"),
-        Path.Combine(AppContext.BaseDirectory, "levels", "2.txt"),
-        Path.Combine(AppContext.BaseDirectory, "levels", "3.txt"),
-        Path.Combine(AppContext.BaseDirectory, "levels", "4.txt")
-    };
+        var result = new List<string>();
+
+        int i = 1;
+        while (true)
+        {
+            var path = Path.Combine(AppContext.BaseDirectory, "levels", $"{i}.txt");
+            if (!System.IO.File.Exists(path))
+                break;
+            result.Add(path);
+            i++;
+        }
+        return result;
+    }
 
     private static LevelLoader loader = new LevelLoader();
 
@@ -21,12 +32,12 @@ public static class LevelBuilder
 
     public static int LevelCount()
     {
-        return levels.Count;
+        return levelPaths.Count;
     }
 
     public static void SetCurrentLevel(int levelIndex)
     {
-        if (levelIndex >= 0 && levelIndex < levels.Count)
+        if (levelIndex >= 0 && levelIndex < levelPaths.Count)
             currentLevelIndex = levelIndex;
     }
 
@@ -37,10 +48,10 @@ public static class LevelBuilder
 
     public static Board BuildLevel()
     {
-        if (currentLevelIndex >= levels.Count)
+        if (currentLevelIndex >= levelPaths.Count)
             currentLevelIndex = 0;
 
-        var board = loader.LoadLevel(levels[currentLevelIndex]);
+        var board = loader.LoadLevel(levelPaths[currentLevelIndex]);
         currentLevelIndex++;
         return board;
     }
