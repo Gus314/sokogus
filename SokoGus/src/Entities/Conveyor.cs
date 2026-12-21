@@ -1,9 +1,10 @@
 using SokoGus.Entities;
 using SokoGus.Utilities;
+using Color = SadRogue.Primitives.Color;
 
 public class Conveyor : Entity
 {
-    public override ConsoleColor Color => ConsoleColor.DarkGray;
+    public override Color Color => Color.Gray;
     public override uint Depth => 0;
 
     public Conveyor(Direction facing)

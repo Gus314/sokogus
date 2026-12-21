@@ -1,4 +1,5 @@
 using System;
+using SadRogue.Primitives;
 using SokoGus.Entities;
 
 namespace SokoGus.Entities
@@ -11,7 +12,7 @@ namespace SokoGus.Entities
         {
             Destination = destination;
         }
-        public override ConsoleColor Color => ConsoleColor.Green;
+        public override Color Color => Color.Lime;
         public override uint Depth => 0;
         public override char Representation => 'T';
 

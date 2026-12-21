@@ -1,3 +1,4 @@
+using SadRogue.Primitives;
 using SokoGus.Entities;
 
 public class Fire : Entity
@@ -6,7 +7,7 @@ public class Fire : Entity
 
     public override bool IsPushable => false;
     public override bool CanEnter => true;
-    public override ConsoleColor Color => ConsoleColor.Red;
+    public override Color Color => Color.Red;
 
     public override uint Depth => 0;
 

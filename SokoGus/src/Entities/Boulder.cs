@@ -1,3 +1,4 @@
+using SadRogue.Primitives;
 using SokoGus;
 using SokoGus.Entities;
 
@@ -11,5 +12,5 @@ public class Boulder : Entity
     public override uint Depth => 1;
 
     public override char Representation => 'o';
-    public override ConsoleColor Color => ConsoleColor.DarkYellow;
+    public override Color Color => Color.Olive;
 }

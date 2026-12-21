@@ -1,11 +1,12 @@
 using System;
+using SadRogue.Primitives;
 using SokoGus.Entities;
 
 namespace SokoGus.Entities
 {
     public class Player : Entity
     {
-        public override ConsoleColor Color => ConsoleColor.Cyan;
+        public override Color Color => Color.Cyan;
 
         public override char Representation => '@';
 

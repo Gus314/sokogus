@@ -1,3 +1,4 @@
+using SadRogue.Primitives;
 using SokoGus.Entities;
 
 public class Goal : Entity
@@ -10,6 +11,6 @@ public class Goal : Entity
 
     public override bool CanEnter => true;
 
-    public override ConsoleColor Color => IsFilled ? ConsoleColor.Green : ConsoleColor.Yellow;
+    public override Color Color => IsFilled ? Color.Lime : Color.Yellow;
     public override uint Depth => 0;
 }

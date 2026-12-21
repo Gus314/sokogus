@@ -3,6 +3,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using SokoGus.Utilities;
+using Color = SadRogue.Primitives.Color;
 
 namespace SokoGus.Entities
 {
@@ -32,7 +33,7 @@ namespace SokoGus.Entities
 
         public abstract bool CanEnter { get; }
 
-        public abstract ConsoleColor Color { get; }
+        public abstract Color Color { get; }
 
         public abstract uint Depth { get; }
 

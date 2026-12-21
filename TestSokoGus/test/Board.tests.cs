@@ -1,9 +1,9 @@
 using SadConsole;
-using SadRogue.Primitives;
 using SokoGus;
 using SokoGus.Entities;
 using SokoGus.Utilities;
 using Xunit;
+using Color = SadRogue.Primitives.Color;
 
 public class BoardTests
 {
@@ -18,7 +18,7 @@ public class BoardTests
         board.PlaceEntity(new Coordinate(1, 2), board.player);
         surface.IsDirty = false;
 
-        board.Render(surface, 1, 1);
+        BoardScreen.Render(surface, board, 1, 1);
 
         Assert.True(surface.IsDirty);
         Assert.Equal('o', surface[2, 1].GlyphCharacter);
@@ -30,7 +30,19 @@ public class BoardTests
         Assert.Equal(0, surface[0, 0].Glyph);
 
         board.RemoveEntity(board.player);
-        board.Render(surface, 1, 1);
+        BoardScreen.Render(surface, board, 1, 1);
         Assert.Equal('.', surface[3, 2].GlyphCharacter);
+    }
+
+    [Fact]
+    public void EntitiesExposeTheirRenderingColorsDirectly()
+    {
+        Assert.Equal(new Color(128, 128, 0), new Boulder().Color);
+        Assert.Equal(new Color(128, 128, 128), new Conveyor(Direction.Up).Color);
+        Assert.Equal(new Color(0, 128, 0), new Wall().Color);
+        Assert.Equal(Color.Blue, new Destination().Color);
+        Assert.Equal(Color.Red, new Fire().Color);
+        Assert.Equal(Color.Magenta, new Portal().Color);
+        Assert.Equal(Color.Lime, new Teleporter().Color);
     }
 }

@@ -1,9 +1,10 @@
 using System;
+using SadRogue.Primitives;
 namespace SokoGus.Entities;
 
 public class Wall : Entity
 {
-    public override ConsoleColor Color => ConsoleColor.DarkGreen;
+    public override Color Color => Color.Green;
     public override bool IsPushable => false;
     public override bool CanEnter => false;
     public override char Representation => '#';

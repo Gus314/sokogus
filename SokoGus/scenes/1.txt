@@ -1,0 +1,3 @@
+Portrait: CharacterName
+Name: CharacterName
+Dialogue: "Hello, welcome to the game!"
