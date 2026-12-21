@@ -1,4 +1,0 @@
-Portrait: @
-Name: Sisyphus
-Dialogue: "Thank you."
-

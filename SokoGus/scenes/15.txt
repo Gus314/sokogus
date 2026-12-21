@@ -1,3 +1,0 @@
-Portrait: @
-Name: Sisyphus
-Dialogue: "Oh god. Please, end this."

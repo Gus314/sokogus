@@ -1,3 +1,0 @@
-Portrait: @
-Name: Sisyphus
-Dialogue: "Ouch! That felt unnecessarily painful."
