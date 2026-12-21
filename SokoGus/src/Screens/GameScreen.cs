@@ -1,6 +1,7 @@
 using SadConsole;
 using SadConsole.Input;
 using SokoGus.Levels;
+using SokoGus.Scenes;
 
 namespace SokoGus;
 
@@ -30,6 +31,11 @@ public sealed class GameScreen : GameScreenSurface
         sceneScreen.ContinueRequested += StartNextLevel;
 
         LevelBuilder.SetCurrentLevel(0);
+        SceneBuilder.SetCurrentScene(0);
+
+        if (LevelBuilder.LevelCount() != SceneBuilder.SceneCount())
+            throw new InvalidOperationException("The number of levels must match the number of scenes.");
+
         Sounds.Initialize();
         Sounds.Play([(523, 100), (659, 100), (784, 100), (659, 100), (698, 100),
             (880, 100), (784, 180), (659, 90), (784, 90), (1047, 320)]);
@@ -87,6 +93,7 @@ public sealed class GameScreen : GameScreenSurface
 
     private void StartNextLevel()
     {
+        // Note that this is not on FinishCurrentLevel to ensure the final scenes is displayed.
         if (LevelBuilder.CurrentLevelIndex() >= LevelBuilder.LevelCount())
         {
             FinishGame();
@@ -100,12 +107,7 @@ public sealed class GameScreen : GameScreenSurface
 
     private void FinishCurrentLevel()
     {
-        if (LevelBuilder.CurrentLevelIndex() >= LevelBuilder.LevelCount())
-        {
-            FinishGame();
-            return;
-        }
-
+        sceneScreen.Load(SceneBuilder.BuildScene(), SceneBuilder.CurrentSceneIndex(), SceneBuilder.SceneCount());
         state = State.Scene;
         Show(sceneScreen);
     }

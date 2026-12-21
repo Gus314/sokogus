@@ -7,24 +7,49 @@ public sealed class SceneScreen : GameScreenSurface
 {
     public event Action? ContinueRequested;
 
-    public SceneScreen() => DrawTo(Surface);
+    private Scene? scene;
+    private int index = 0;
+
+    public void Load(Scene scene, int sceneNumber, int sceneCount)
+    {
+        this.scene = scene;
+        index = 0;
+        Sounds.Play([(523, 55), (659, 55), (784, 55), (1047, 95)]);
+        Draw();
+    }
 
     public override bool ProcessKeyboard(Keyboard keyboard)
     {
-        if (keyboard.IsKeyPressed(Keys.Enter) || keyboard.IsKeyPressed(Keys.C))
+        if (keyboard.IsKeyPressed(Keys.Enter))
         {
-            ContinueRequested?.Invoke();
+            index++;
+            if (index >= scene.Entries.Count)
+            {
+                ContinueRequested?.Invoke();
+            }
+            else
+            {
+                Draw();
+            }
             return true;
         }
 
         return base.ProcessKeyboard(keyboard);
     }
 
-    public static void DrawTo(ICellSurface surface)
+    private void Draw()
+    {
+        if (scene != null)
+            DrawTo(Surface, scene, index);
+    }
+
+    public static void DrawTo(ICellSurface surface, Scene scene, int index)
     {
         ClearSurface(surface);
-        Write(surface, 2, 2, "Scene");
-        Write(surface, 2, 4, "Scene placeholder: story and dialogue will appear here.");
-        Write(surface, 2, 8, "Press Enter or C to continue to the next level.");
+
+        Write(surface, 2, 2, scene.Entries[index].Portrait);
+        Write(surface, 12, 2, scene.Entries[index].Name);
+        Write(surface, 2, 4, scene.Entries[index].Dialogue);
+        Write(surface, 2, 8, "Press Enter to continue.");
     }
 }

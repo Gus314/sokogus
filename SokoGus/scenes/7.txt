@@ -1,0 +1,3 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "Huh, that was slightly more interesting."

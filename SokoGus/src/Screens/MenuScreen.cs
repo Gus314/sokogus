@@ -35,10 +35,6 @@ public sealed class MenuScreen : GameScreenSurface
     {
         ClearSurface(surface);
         Write(surface, 2, 2, "Welcome to Sisyphus!");
-        Write(surface, 2, 4, "Press s at any time to skip to the next level.");
-        Write(surface, 2, 5, "Press z to undo.");
-        Write(surface, 2, 6, "Press r to restart the current level.");
-        Write(surface, 2, 7, "Press q to quit the game.");
-        Write(surface, 2, 9, "Press any key to start the game...");
+        Write(surface, 2, 9, "Press any key to start the game.");
     }
 }
