@@ -87,7 +87,7 @@ public sealed class BoardScreen : GameScreenSurface
         {
             Render(surface, board, (surface.Width - board.Cols) / 2, 5);
             Write(surface, 2, 18, "Arrow keys: move   Z: undo   R: restart");
-            Write(surface, 2, 19, "S: skip level      Q: quit");
+            Write(surface, 2, 19, "G: goto level      Q: quit");
         }
 
         if (complete)

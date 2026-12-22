@@ -10,11 +10,12 @@ public sealed class GameScreen : GameScreenSurface
     public const int ScreenWidth = 64;
     public const int ScreenHeight = 24;
 
-    private enum State { Menu, Board, Scene, GameComplete }
+    private enum State { Menu, Board, Scene, GotoLevel, GameComplete }
 
     private readonly MenuScreen menuScreen = new();
     private readonly BoardScreen boardScreen = new();
     private readonly SceneScreen sceneScreen = new();
+    private readonly GotoLevelScreen gotoLevelScreen = new();
     private State state = State.Menu;
     private TimeSpan stateTime;
 
@@ -24,11 +25,13 @@ public sealed class GameScreen : GameScreenSurface
         Children.Add(menuScreen);
         Children.Add(boardScreen);
         Children.Add(sceneScreen);
+        Children.Add(gotoLevelScreen);
         Show(menuScreen);
 
         menuScreen.StartRequested += StartNextLevel;
         boardScreen.Completed += FinishCurrentLevel;
         sceneScreen.ContinueRequested += StartNextLevel;
+        gotoLevelScreen.ContinueRequested += StartNextLevel;
 
         LevelBuilder.SetCurrentLevel(0);
         SceneBuilder.SetCurrentScene(0);
@@ -61,21 +64,11 @@ public sealed class GameScreen : GameScreenSurface
             return true;
         }
 
-        if (keyboard.IsKeyPressed(Keys.S))
+        if (keyboard.IsKeyPressed(Keys.G))
         {
-            if (state == State.Menu)
-            {
-                StartNextLevel();
-                if (state == State.Board)
-                    FinishCurrentLevel();
-            }
-            else if (state == State.Board)
-                FinishCurrentLevel();
-            else if (state == State.Scene)
-                StartNextLevel();
+            GotoLevel();
             return true;
         }
-
         if (keyboard.IsKeyPressed(Keys.R) && state == State.Board)
         {
             RestartLevel();
@@ -87,8 +80,16 @@ public sealed class GameScreen : GameScreenSurface
             State.Menu => menuScreen.ProcessKeyboard(keyboard),
             State.Board => boardScreen.ProcessKeyboard(keyboard),
             State.Scene => sceneScreen.ProcessKeyboard(keyboard),
+            State.GotoLevel => gotoLevelScreen.ProcessKeyboard(keyboard),
             _ => base.ProcessKeyboard(keyboard)
         };
+    }
+
+    private void GotoLevel()
+    {
+        gotoLevelScreen.Load(LevelBuilder.CurrentLevelIndex());
+        state = State.GotoLevel;
+        Show(gotoLevelScreen);
     }
 
     private void StartNextLevel()
@@ -134,6 +135,7 @@ public sealed class GameScreen : GameScreenSurface
         menuScreen.IsVisible = menuScreen.IsEnabled = screen == menuScreen;
         boardScreen.IsVisible = boardScreen.IsEnabled = screen == boardScreen;
         sceneScreen.IsVisible = sceneScreen.IsEnabled = screen == sceneScreen;
+        gotoLevelScreen.IsVisible = gotoLevelScreen.IsEnabled = screen == gotoLevelScreen;
         ClearSurface();
     }
 }
