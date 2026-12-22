@@ -1,8 +1,8 @@
-using SokoGus.Levels;
+using Sisyphus.Levels;
 using Xunit;
-using SokoGus.Scenes;
+using Sisyphus.Scenes;
 
-namespace TestSokoGus
+namespace TestSisyphus
 {
     public class SceneLoaderTests
     {
@@ -11,7 +11,7 @@ namespace TestSokoGus
         {
             // Arrange
             var loader = new SceneLoader();
-            var levelPath = "../../../../SokoGus/scenes/1.txt";
+            var levelPath = "../../../../Sisyphus/scenes/1.txt";
 
             // Act
             var level = loader.LoadScene(levelPath);

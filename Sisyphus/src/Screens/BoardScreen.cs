@@ -3,7 +3,7 @@ using SadConsole.Input;
 using SadRogue.Primitives;
 using MonoKeys = Microsoft.Xna.Framework.Input.Keys;
 
-namespace SokoGus;
+namespace Sisyphus;
 
 public sealed class BoardScreen : GameScreenSurface
 {

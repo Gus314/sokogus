@@ -1,5 +1,5 @@
 using SadRogue.Primitives;
-using SokoGus.Entities;
+using Sisyphus.Entities;
 
 public class Exploder : Entity
 {

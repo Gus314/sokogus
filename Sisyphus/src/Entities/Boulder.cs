@@ -1,8 +1,8 @@
 using SadRogue.Primitives;
-using SokoGus;
-using SokoGus.Entities;
+using Sisyphus;
+using Sisyphus.Entities;
 
-namespace SokoGus.Entities;
+namespace Sisyphus.Entities;
 
 public class Boulder : Entity
 {

@@ -1,6 +1,6 @@
 using SadRogue.Primitives;
-using SokoGus.Entities;
-using SokoGus.Utilities;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
 
 public class Rotator : Entity
 {

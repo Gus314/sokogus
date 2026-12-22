@@ -1,9 +1,9 @@
 using SadConsole;
 using SadConsole.Input;
-using SokoGus.Levels;
-using SokoGus.Scenes;
+using Sisyphus.Levels;
+using Sisyphus.Scenes;
 
-namespace SokoGus;
+namespace Sisyphus;
 
 public sealed class GotoLevelScreen : GameScreenSurface
 {

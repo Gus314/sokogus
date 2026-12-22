@@ -1,6 +1,6 @@
-using SokoGus;
-using SokoGus.Entities;
-using SokoGus.Utilities;
+using Sisyphus;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
 
 public class GoalTests
 {

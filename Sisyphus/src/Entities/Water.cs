@@ -1,7 +1,7 @@
 using SadConsole.Entities;
 using SadRogue.Primitives;
 
-namespace SokoGus.Entities
+namespace Sisyphus.Entities
 {
 
     public class Water : Entity

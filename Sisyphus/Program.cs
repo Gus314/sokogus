@@ -1,6 +1,6 @@
 using SadConsole;
 using SadConsole.Configuration;
-using SokoGus;
+using Sisyphus;
 
 Settings.WindowTitle = "Sisyphus";
 

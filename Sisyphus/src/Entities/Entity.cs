@@ -2,10 +2,10 @@
 
 using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
-using SokoGus.Utilities;
+using Sisyphus.Utilities;
 using Color = SadRogue.Primitives.Color;
 
-namespace SokoGus.Entities
+namespace Sisyphus.Entities
 {
     public abstract class Entity
     {

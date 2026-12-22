@@ -1,5 +1,5 @@
-using SokoGus.Entities;
-using SokoGus.Utilities;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
 using Color = SadRogue.Primitives.Color;
 
 public class Conveyor : Entity

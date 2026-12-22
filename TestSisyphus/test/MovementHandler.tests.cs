@@ -1,7 +1,7 @@
 using System;
-using SokoGus;
-using SokoGus.Entities;
-using SokoGus.Utilities;
+using Sisyphus;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
 using Xunit;
 using Keys = Microsoft.Xna.Framework.Input.Keys;
 

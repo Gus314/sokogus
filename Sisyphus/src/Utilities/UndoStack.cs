@@ -1,6 +1,6 @@
 using System;
-using SokoGus;
-using SokoGus.Entities;
+using Sisyphus;
+using Sisyphus.Entities;
 
 public class UndoStack
 {

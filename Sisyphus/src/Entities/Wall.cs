@@ -1,6 +1,6 @@
 using System;
 using SadRogue.Primitives;
-namespace SokoGus.Entities;
+namespace Sisyphus.Entities;
 
 public class Wall : Entity
 {

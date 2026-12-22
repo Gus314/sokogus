@@ -1,7 +1,7 @@
-using SokoGus.Entities;
-using SokoGus.Utilities;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
 
-namespace SokoGus.Levels
+namespace Sisyphus.Levels
 {
     public class LevelLoader
     {

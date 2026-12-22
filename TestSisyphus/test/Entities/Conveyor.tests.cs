@@ -1,7 +1,7 @@
 using Xunit;
-using SokoGus.Entities;
-using SokoGus.Utilities;
-using SokoGus;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
+using Sisyphus;
 public class ConveyorTests
 {
     [Fact]

@@ -3,8 +3,8 @@
 
 using System;
 using SadRogue.Primitives;
-using SokoGus.Entities;
-namespace SokoGus.Entities
+using Sisyphus.Entities;
+namespace Sisyphus.Entities
 {
 
     public class Destination : Entity

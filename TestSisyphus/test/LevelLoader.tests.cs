@@ -1,7 +1,7 @@
-using SokoGus.Levels;
+using Sisyphus.Levels;
 using Xunit;
 
-namespace TestSokoGus
+namespace TestSisyphus
 {
     public class LevelLoaderTests
     {
@@ -10,7 +10,7 @@ namespace TestSokoGus
         {
             // Arrange
             var loader = new LevelLoader();
-            var levelPath = "../../../../SokoGus/levels/1.txt";
+            var levelPath = "../../../../Sisyphus/levels/1.txt";
 
             // Act
             var level = loader.LoadLevel(levelPath);

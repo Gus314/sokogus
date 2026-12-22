@@ -1,8 +1,8 @@
 using System;
 using SadRogue.Primitives;
-using SokoGus.Entities;
+using Sisyphus.Entities;
 
-namespace SokoGus.Entities
+namespace Sisyphus.Entities
 {
     public class Player : Entity
     {

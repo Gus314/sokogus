@@ -1,4 +1,4 @@
-namespace SokoGus.Utilities;
+namespace Sisyphus.Utilities;
 
 public class Coordinate
 {

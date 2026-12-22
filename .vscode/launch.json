@@ -11,20 +11,20 @@
             "__csdevkitLaunchStartupProject": true
         },
         {
-            "name": "C#: TestSokoGus",
+            "name": "C#: TestSisyphus",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "C:\\Users\\rince\\Documents\\Code\\sokogus\\TestSokoGus\\TestSokoGus.csproj",
-            "launchProfileName": "TestSokoGus",
-            "launchConfigurationId": "TestSokoGus"
+            "projectPath": "${workspaceFolder}\\TestSisyphus\\TestSisyphus.csproj",
+            "launchProfileName": "TestSisyphus",
+            "launchConfigurationId": "TestSisyphus"
         },
         {
-            "name": "C#: SokoGus",
+            "name": "C#: Sisyphus",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "C:\\Users\\rince\\Documents\\Code\\sokogus\\SokoGus\\SokoGus.csproj",
-            "launchProfileName": "SokoGus",
-            "launchConfigurationId": "SokoGus"
+            "projectPath": "${workspaceFolder}\\Sisyphus\\Sisyphus.csproj",
+            "launchProfileName": "Sisyphus",
+            "launchConfigurationId": "Sisyphus"
         },
         {
             "name": "C#: Debug Active File",

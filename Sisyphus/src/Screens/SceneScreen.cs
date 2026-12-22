@@ -1,7 +1,7 @@
 using SadConsole;
 using SadConsole.Input;
 
-namespace SokoGus;
+namespace Sisyphus;
 
 public sealed class SceneScreen : GameScreenSurface
 {

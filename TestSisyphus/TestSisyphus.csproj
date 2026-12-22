@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\SokoGus\SokoGus.csproj" />
+    <ProjectReference Include="..\Sisyphus\Sisyphus.csproj" />
   </ItemGroup>
 
 </Project>

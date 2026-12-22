@@ -1,9 +1,9 @@
 // Class to initialise and build levels for the game
 
-using SokoGus;
-using SokoGus.Entities;
-using SokoGus.Utilities;
-namespace SokoGus.Levels;
+using Sisyphus;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
+namespace Sisyphus.Levels;
 
 public static class LevelBuilder
 {

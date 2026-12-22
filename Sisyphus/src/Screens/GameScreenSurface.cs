@@ -1,7 +1,7 @@
 using SadConsole;
 using SadRogue.Primitives;
 
-namespace SokoGus;
+namespace Sisyphus;
 
 public abstract class GameScreenSurface : SadConsole.Console
 {

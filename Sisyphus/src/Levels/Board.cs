@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using SokoGus.Entities;
-using SokoGus.Utilities;
+using Sisyphus.Entities;
+using Sisyphus.Utilities;
 
 // Replaces (row, col) with new coordinates for entities
 
 
-namespace SokoGus;
+namespace Sisyphus;
 
 public class Board
 {

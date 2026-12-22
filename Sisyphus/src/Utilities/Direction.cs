@@ -1,4 +1,4 @@
-namespace SokoGus.Utilities;
+namespace Sisyphus.Utilities;
 
 public enum Direction { Up, Down, Left, Right }
 

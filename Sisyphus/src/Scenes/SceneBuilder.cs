@@ -1,9 +1,9 @@
-namespace SokoGus.Scenes
+namespace Sisyphus.Scenes
 {
     using System;
     using System.Collections.Generic;
     using System.IO;
-    using SokoGus.Scenes;
+    using Sisyphus.Scenes;
 
     public static class SceneBuilder
     {
