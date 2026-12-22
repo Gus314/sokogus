@@ -1,0 +1,3 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "For a minute I thought I might slip up."
