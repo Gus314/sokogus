@@ -1,6 +1,7 @@
 using SadConsole;
 using SadConsole.Input;
 using SokoGus.Levels;
+using SokoGus.Scenes;
 
 namespace SokoGus;
 
@@ -20,6 +21,7 @@ public sealed class GotoLevelScreen : GameScreenSurface
         if (keyboard.IsKeyPressed(Keys.Enter))
         {
             LevelBuilder.SetCurrentLevel(destinationLevel);
+            SceneBuilder.SetCurrentScene(destinationLevel);
             ContinueRequested?.Invoke();
             return true;
         }

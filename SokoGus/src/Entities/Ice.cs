@@ -13,6 +13,27 @@ public class Ice : Entity
 
     public override void OnContact(Entity other)
     {
+        if (other is not Player)
+        {
+            if (board.TryMoveEntity(other, other.Position.Move(other.LastMove)))
+            {
+                var iceSlide = new List<(int freq, int duration_ms)>
+                {
+                    (1100, 15),
+                    (1350, 15),
+                    (1200, 15),
+                    (1650, 20),
+                    (2100, 20),
+                    (2600, 30),
+                    (3200, 30)
+                };
+                Sounds.Play(iceSlide);
+            }
+
+            return;
+        }
+
+        // other is Player, ice breaks
         board.RemoveEntity(this);
         board.PlaceEntity(this.Position, new Wall());
 
