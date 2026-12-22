@@ -2,32 +2,6 @@ using SadRogue.Primitives;
 using Sisyphus.Entities;
 using Sisyphus.Utilities;
 
-/*
-Title:
-Add two-way portals
-
-Context:
-Portal act as two-way teleporters.
-
-In Scope:
-1. Add two-way portal entries.
-2. Ensure that undo works correctly after an entity interacts with a portal.
-3. To prevent infinite loops, the entity must move in the 
-direction it was previously moving.
-
-Out of Scope:
-Any other changes not related to two-way portals.
-
-Dependencies:
-N/A
-
-Acceptance Criteria:
-1. Two-way portals can be placed on the board.
-2. Entities are teleported to the paired portal when stepping onto a portal.
-3. Undo works correctly after an entity interacts with a two-way portal.
-4. Entities must move in the direction they were previously moving when exiting a portal to prevent infinite loops.
-*/
-
 public class Portal : Entity
 {
     public override bool IsPushable => false;
@@ -68,6 +42,11 @@ public class Portal : Entity
                     (349, 250), // F4
                     (330, 600)  // E4
                 });
+            }
+            else
+            {   // If the entity cannot enter the portal, move it back.
+                var originalPosition = entity.Position.Move(entity.LastMove.RotateHalfCircle());
+                board.TryMoveEntity(entity, originalPosition);
             }
         }
     }
