@@ -34,6 +34,17 @@ public class UndoStack
                     {
                         diff.Item1.Add(oldEntity);
                     }
+
+                    // Conveyor rotation changes should be tracked as well.
+                    if (oldEntity is Conveyor oldConveyor)
+                    {
+                        var newConveyor = newEntities.OfType<Conveyor>().FirstOrDefault();
+                        if (newConveyor != null && newConveyor.Facing != oldConveyor.Facing)
+                        {
+                            diff.Item1.Add(oldConveyor);
+                            diff.Item2.Add(newConveyor);
+                        }
+                    }
                 }
                 foreach (var newEntity in newEntities)
                 {

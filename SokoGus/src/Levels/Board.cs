@@ -186,6 +186,25 @@ public class Board
         return true;
     }
 
+    public List<Conveyor> GetConveyors()
+    {
+        var conveyors = new List<Conveyor>();
+        for (int r = 0; r < Rows; r++)
+        {
+            for (int c = 0; c < Cols; c++)
+            {
+                foreach (var entity in _grid[r, c])
+                {
+                    if (entity is Conveyor conveyor)
+                    {
+                        conveyors.Add(conveyor);
+                    }
+                }
+            }
+        }
+        return conveyors;
+    }
+
     static List<(int Frequency, int Duration)> GetBoulderPushNotes()
     {
         var rng = new Random();
