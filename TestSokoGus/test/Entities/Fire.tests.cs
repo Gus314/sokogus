@@ -5,7 +5,6 @@ using Xunit;
 
 public class FireTests
 {
-    // Tests for fire interactions
     [Fact]
     public void Fire_ShouldDestroyBoulderOnContact()
     {

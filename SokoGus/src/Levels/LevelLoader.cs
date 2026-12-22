@@ -32,6 +32,9 @@ namespace SokoGus.Levels
                         case 'B':
                             board.PlaceEntity(coord, new Boulder());
                             break;
+                        case 'I':
+                            board.PlaceEntity(coord, new Ice());
+                            break;
                         case 'g':
                             board.PlaceEntity(coord, new Goal());
                             break;
