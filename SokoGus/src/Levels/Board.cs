@@ -286,7 +286,8 @@ public class Board
             var pushable = targetCell[^1];
             var pushableNewRow = newRow + (newRow - entity.Position.Row);
             var pushableNewCol = newCol + (newCol - entity.Position.Column);
-            if (CanMoveEntity(pushable, pushableNewRow, pushableNewCol))
+            // An exploder can always be pushed.
+            if (targetCell[^1] is Exploder || CanMoveEntity(pushable, pushableNewRow, pushableNewCol))
             {
                 return true;
             }
