@@ -26,6 +26,12 @@
   </Content>
 </ItemGroup>
 
+  <ItemGroup>
+  <None Update="*.itch.toml">
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    <CopyToPublishDirectory>Always</CopyToPublishDirectory>
+  </None>
+</ItemGroup>
 
 <Target Name="ZipPublish" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' != ''">
   <PropertyGroup>

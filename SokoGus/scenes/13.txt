@@ -1,0 +1,3 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "Sometimes it's best to re-evaluate your goals."

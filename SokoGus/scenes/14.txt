@@ -1,0 +1,3 @@
+Portrait: @
+Name: Sisyphus
+Dialogue: "I do enjoy a triangle."
