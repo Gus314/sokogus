@@ -129,6 +129,7 @@ public class Board
                 if (contactables.Count > i)
                 {
                     contactables[i].OnContact(entity);
+                    entity.OnContact(contactables[i]);
                 }
             }
             keepTrying = contactables.Count != initialCount; // Continue if the count changed.

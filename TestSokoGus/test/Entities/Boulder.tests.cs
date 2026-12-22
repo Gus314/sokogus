@@ -56,6 +56,17 @@ public class BoulderTests
     }
 
     [Fact]
+    public void PlayerCanPushBoulder()
+    {
+        var board = new Board(24, 32);
+        var boulder = new Boulder();
+        board.PlaceEntity(new Coordinate(12, 16), board.player);
+        board.PlaceEntity(new Coordinate(12, 17), boulder);
+        Assert.True(board.TryMoveEntity(board.player, new Coordinate(12, 17)));
+        Assert.Equal(new Coordinate(12, 18), boulder.Position);
+    }
+
+    [Fact]
     public void Undo_ShouldRevertBoulderPush()
     {
         var board = new Board(24, 32);

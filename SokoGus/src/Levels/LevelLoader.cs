@@ -38,6 +38,9 @@ namespace SokoGus.Levels
                         case 'F':
                             board.PlaceEntity(coord, new Fire());
                             break;
+                        case '~':
+                            board.PlaceEntity(coord, new Water());
+                            break;
                         case '>':
                             board.PlaceEntity(coord, new Conveyor(Direction.Right));
                             break;
