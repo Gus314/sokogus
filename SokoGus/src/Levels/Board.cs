@@ -19,18 +19,21 @@ public class Board
     public Player player { get; private set; }
     private int actionDepth = 0; // Tracks the depth of nested actions for undo purposes.
 
-    public void Undo()
+    public void Undo(bool playSound = true)
     {
         // Note: This may get messy once we include more complex interactions.
         if (_undoStack.Count == 0) return;
         var boardDiff = _undoStack.Pop();
 
-        List<(int Frequency, int Duration)> undoSound =
-        new(){
-            (580, 30), // High blip
-            (390, 30)  // Quick drop down
-        };
-        Sounds.Play(undoSound);
+        if (playSound)
+        {
+            List<(int Frequency, int Duration)> undoSound =
+            new(){
+                (580, 30), // High blip
+                (390, 30)  // Quick drop down
+            };
+            Sounds.Play(undoSound);
+        }
 
         foreach (var entity in boardDiff.Item2)
         {
@@ -190,7 +193,7 @@ public class Board
         if (cell.Any(e => e is Boulder))
         {
             // Undo the last move
-            Undo();
+            Undo(false);
             return false;
         }
 
