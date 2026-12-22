@@ -183,6 +183,18 @@ public class Board
         {
             _undoStack.PushDiff(oldBoard, this.DeepClone());
         }
+
+        // If there is a boulder on the player's position, undo
+        var playerPosition = player.Position;
+        var cell = _grid[playerPosition.Row, playerPosition.Column];
+        if (cell.Any(e => e is Boulder))
+        {
+            // Undo the last move
+            Undo();
+            return false;
+        }
+
+
         return true;
     }
 

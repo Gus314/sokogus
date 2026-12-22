@@ -27,6 +27,12 @@ public class Conveyor : Entity
     {
         var currentPosition = board.GetEntityPosition(entity);
         var nextPosition = currentPosition.Move(Facing);
+        if (entity is Boulder && board.player.Position == nextPosition)
+        {
+            // Prevent pushing the boulder into the player's position.
+            return;
+        }
+
         if (board.TryMoveEntity(entity, nextPosition))
         {
             var conveyorSound = new List<(int freq, int durationMs)>
