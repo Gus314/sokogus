@@ -8,6 +8,56 @@ using Color = SadRogue.Primitives.Color;
 public class BoardTests
 {
     [Fact]
+    public void TopEntityReturnsNullForEmptyCell()
+    {
+        var board = new Board(1, 1);
+
+        Assert.Null(board.TopEntity(board.GetEntitiesAt(0, 0)));
+    }
+
+    [Fact]
+    public void TopEntityReturnsEntityWithHighestDepth()
+    {
+        var board = new Board(1, 1);
+        var goal = new Goal();
+        var boulder = new Boulder();
+        board.PlaceEntity(new Coordinate(0, 0), goal);
+        board.PlaceEntity(new Coordinate(0, 0), boulder);
+
+        Assert.Same(boulder, board.TopEntity(board.GetEntitiesAt(0, 0)));
+    }
+
+    [Fact]
+    public void PlayerCannotPushAChainOfPushableEntities()
+    {
+        var board = new Board(3, 5);
+        board.PlaceEntity(new Coordinate(1, 1), board.player);
+        board.PlaceEntity(new Coordinate(1, 2), new Boulder());
+        board.PlaceEntity(new Coordinate(1, 3), new Water());
+
+        var moved = board.TryMoveEntity(board.player, new Coordinate(1, 2));
+
+        Assert.False(moved);
+        Assert.Equal(new Coordinate(1, 1), board.player.Position);
+        Assert.Contains(board.GetEntitiesAt(1, 2), entity => entity is Boulder);
+        Assert.Contains(board.GetEntitiesAt(1, 3), entity => entity is Water);
+    }
+
+    [Fact]
+    public void BlockedMoveDoesNotAddAnUndoEntry()
+    {
+        var board = new Board(3, 4);
+        board.PlaceEntity(new Coordinate(1, 1), board.player);
+        board.PlaceEntity(new Coordinate(1, 3), new Wall());
+        board.TryMoveEntity(board.player, new Coordinate(1, 2));
+
+        Assert.False(board.TryMoveEntity(board.player, new Coordinate(1, 3)));
+        board.Undo();
+
+        Assert.Equal(new Coordinate(1, 1), board.player.Position);
+    }
+
+    [Fact]
     public void RenderDrawsTheTopEntityAndClearsOldCells()
     {
         var board = new Board(2, 3);

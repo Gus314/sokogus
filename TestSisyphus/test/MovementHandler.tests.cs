@@ -112,5 +112,43 @@ public class MovementHandlerTests
         Assert.Equal(4, player.Position.Row);
         Assert.Equal(4, player.Position.Column);
     }
+
+    [Theory]
+    [InlineData(ConsoleKey.UpArrow, 1, 2)]
+    [InlineData(ConsoleKey.DownArrow, 3, 2)]
+    [InlineData(ConsoleKey.LeftArrow, 2, 1)]
+    [InlineData(ConsoleKey.RightArrow, 2, 3)]
+    public void ConsoleKeysMovePlayerInExpectedDirection(ConsoleKey key, int expectedRow, int expectedColumn)
+    {
+        var board = new Board(5, 5);
+        board.PlaceEntity(new Coordinate(2, 2), board.player);
+
+        MovementHandler.HandleMovement(board, key);
+
+        Assert.Equal(new Coordinate(expectedRow, expectedColumn), board.player.Position);
+    }
+
+    [Fact]
+    public void ConsoleUndoKeyRevertsPlayerMovement()
+    {
+        var board = new Board(5, 5);
+        board.PlaceEntity(new Coordinate(2, 2), board.player);
+        MovementHandler.HandleMovement(board, ConsoleKey.RightArrow);
+
+        MovementHandler.HandleMovement(board, ConsoleKey.Z);
+
+        Assert.Equal(new Coordinate(2, 2), board.player.Position);
+    }
+
+    [Fact]
+    public void UnrelatedConsoleKeyDoesNotMovePlayer()
+    {
+        var board = new Board(5, 5);
+        board.PlaceEntity(new Coordinate(2, 2), board.player);
+
+        MovementHandler.HandleMovement(board, ConsoleKey.A);
+
+        Assert.Equal(new Coordinate(2, 2), board.player.Position);
+    }
     #endregion
 }
